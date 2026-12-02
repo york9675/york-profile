@@ -133,9 +133,21 @@ function initFooterGlow() {
   let pointerX = 0;
   let pointerY = 0;
   let spotlightFrame: number | null = null;
+  const clearSpotlight = () => {
+    footer.classList.remove('is-spotlight-active');
+    if (spotlightFrame !== null) window.cancelAnimationFrame(spotlightFrame);
+    spotlightFrame = null;
+  };
+  const themeObserver = new MutationObserver(() => {
+    const theme = document.documentElement.dataset.theme;
+    if (theme === 'light' || theme === 'newspaper') clearSpotlight();
+  });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   footer.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'touch') return;
+    const theme = document.documentElement.dataset.theme;
+    if (theme === 'light' || theme === 'newspaper') return;
 
     pointerX = event.clientX;
     pointerY = event.clientY;
@@ -151,11 +163,7 @@ function initFooterGlow() {
     });
   }, { passive: true });
 
-  footer.addEventListener('pointerleave', () => {
-    if (spotlightFrame !== null) window.cancelAnimationFrame(spotlightFrame);
-    spotlightFrame = null;
-    footer.classList.remove('is-spotlight-active');
-  });
+  footer.addEventListener('pointerleave', clearSpotlight);
 }
 
 export default function SiteFooterIsland() {
