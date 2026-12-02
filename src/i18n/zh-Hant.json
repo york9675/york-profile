@@ -142,7 +142,10 @@
           },
           {
             "label": "隨身聽",
-            "value": "Snowsky Echo Mini"
+            "value": {
+              "name": "Snowsky Echo Mini",
+              "detail": "（搭載 RECHO 韌體）"
+            }
           },
           {
             "label": "CD 播放器",

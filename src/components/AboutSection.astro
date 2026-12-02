@@ -121,8 +121,13 @@ const recommendedArtistGroups = [
                             </li>
                           ))}
                         </ul>
-                      ) : (
+                      ) : typeof item.value === 'string' ? (
                         item.value
+                      ) : (
+                        <span class="audio-setup-entry">
+                          <span>{item.value.name}</span>
+                          <span class="audio-setup-detail">{item.value.detail}</span>
+                        </span>
                       )}
                     </dd>
                   </div>

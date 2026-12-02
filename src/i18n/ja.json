@@ -142,7 +142,10 @@
           },
           {
             "label": "DAP",
-            "value": "Snowsky Echo Mini"
+            "value": {
+              "name": "Snowsky Echo Mini",
+              "detail": "（RECHO ファームウェア搭載）"
+            }
           },
           {
             "label": "CD プレイヤー",
