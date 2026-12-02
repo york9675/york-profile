@@ -85,6 +85,7 @@ export const SELECTORS = {
   snowClearBtn: '#snow-clear-btn',
   snowControls: '.snow-control',
   localTime: '#local-time',
+  localDate: '#local-date',
   year: '#year',
   scrollTop: '#scroll-top',
   settingsBtn: '#settings-btn',

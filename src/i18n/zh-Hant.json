@@ -24,6 +24,7 @@
     "metadataLabel": "個人資料",
     "locationLabel": "所在地",
     "location": "台灣",
+    "locationRegion": "亞洲",
     "localTime": "當地時間 (UTC +8)"
   },
   "about": {

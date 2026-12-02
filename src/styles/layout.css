@@ -14,7 +14,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.6rem;
-  padding: 1.8rem 1.6rem 2.2rem;
+  padding: 1.8rem 1.6rem 2rem;
   background: linear-gradient(to bottom, var(--bg-alt), var(--bg));
 }
 
@@ -131,6 +131,12 @@
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.clock-detail {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1;
 }
 
 /* Content grid */

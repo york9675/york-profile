@@ -24,6 +24,7 @@
     "metadataLabel": "Profile metadata",
     "locationLabel": "Location",
     "location": "Taiwan",
+    "locationRegion": "Asia",
     "localTime": "Local Time (UTC +8)"
   },
   "about": {

@@ -42,10 +42,12 @@ const { t } = Astro.props;
     <div class="clock-line">
       <span class="label">{t.locationLabel}</span>
       <span class="mono">{t.location}</span>
+      <span class="clock-detail">{t.locationRegion}</span>
     </div>
     <div class="clock-line">
       <span class="label">{t.localTime}</span>
       <span id="local-time" class="mono">--:--</span>
+      <time id="local-date" class="clock-detail mono" datetime="">----</time>
     </div>
   </div>
 </header>

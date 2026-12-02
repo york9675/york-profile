@@ -2,7 +2,7 @@
  * Live clock and time display functionality
  */
 
-import { $, padZero } from './utils';
+import { $ } from './utils';
 import { SELECTORS } from './constants';
 
 let clockTimerId: number | null = null;
@@ -13,9 +13,26 @@ let isClockInitialized = false;
  */
 function updateClocks() {
   const now = new Date();
-  const local = `${padZero(now.getHours())}:${padZero(now.getMinutes())}`;
+  const timeZone = 'Asia/Taipei';
+  const local = new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).format(now);
+  const date = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(now);
   const localEl = $(SELECTORS.localTime);
+  const dateEl = $(SELECTORS.localDate);
   if (localEl) localEl.textContent = local;
+  if (dateEl) {
+    dateEl.textContent = date;
+    dateEl.setAttribute('datetime', date);
+  }
 }
 
 /**
