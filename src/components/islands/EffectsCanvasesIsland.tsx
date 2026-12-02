@@ -1,6 +1,5 @@
 import { useEffect } from 'preact/hooks';
 import { STORAGE_KEYS } from '../../scripts/constants';
-import { initParticles } from '../../scripts/particles';
 import { initRain } from '../../scripts/rain';
 import { initSnow } from '../../scripts/snow';
 
@@ -20,7 +19,6 @@ export default function EffectsCanvasesIsland() {
   useEffect(() => {
     initRain();
     initSnow();
-    initParticles();
     normalizePrecipitationState();
   }, []);
 

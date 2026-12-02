@@ -20,7 +20,6 @@ interface Window {
   _toggleSnow?: () => void;
   _setSnowIntensity?: (value: string | number) => void;
   _clearSnowdrift?: () => void;
-  _toggleParticles?: () => void;
   _setTheme?: (mode: string) => void;
 }
 

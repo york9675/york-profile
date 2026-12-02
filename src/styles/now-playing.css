@@ -458,8 +458,7 @@
 }
 
 #rain-canvas,
-#snow-canvas,
-#particles-canvas {
+#snow-canvas {
   position: fixed;
   inset: 0;
   display: block;
@@ -477,12 +476,6 @@
 
 #snow-canvas {
   z-index: 101;
-  opacity: 0;
-  transition: opacity 1.3s ease;
-}
-
-#particles-canvas {
-  z-index: 99; /* Below rain and snow */
   opacity: 0;
   transition: opacity 1.3s ease;
 }

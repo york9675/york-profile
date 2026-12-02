@@ -18,7 +18,6 @@ export function initSettings() {
   const snowToggle = $<HTMLButtonElement>(SELECTORS.snowToggle);
   const snowIntensity = $<HTMLInputElement>(SELECTORS.snowIntensity);
   const snowClearBtn = $<HTMLButtonElement>(SELECTORS.snowClearBtn);
-  const particlesToggle = $<HTMLButtonElement>(SELECTORS.particlesToggle);
   const languageSelect = $<HTMLSelectElement>('#language-select');
   
   if (!settingsBtn || !settingsPanel) return;
@@ -80,7 +79,6 @@ export function initSettings() {
   });
   snowIntensity?.addEventListener('input', () => { window._setSnowIntensity?.(snowIntensity.value); });
   snowClearBtn?.addEventListener('click', () => { window._clearSnowdrift?.(); });
-  particlesToggle?.addEventListener('click', () => { window._toggleParticles?.(); });
   languageSelect?.addEventListener('change', () => {
     const nextPath = languageSelect.value;
     if (!nextPath || nextPath === window.location.pathname) return;

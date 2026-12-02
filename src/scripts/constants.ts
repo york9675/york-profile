@@ -52,8 +52,7 @@ export const STORAGE_KEYS = {
   rainIntensity: 'rainIntensity',
   rainSoundMuted: 'rainSoundMuted',
   snowEnabled: 'snowEnabled',
-  snowIntensity: 'snowIntensity',
-  particlesEnabled: 'particlesEnabled'
+  snowIntensity: 'snowIntensity'
 };
 
 // Theme values
@@ -74,8 +73,6 @@ export const RAIN_COLORS = {
 export const SELECTORS = {
   rainCanvas: '#rain-canvas',
   snowCanvas: '#snow-canvas',
-  particlesCanvas: '#particles-canvas',
-  particlesToggle: '#particles-toggle',
   rainAudio: '#rain-audio',
   rainToggle: '#rain-toggle',
   rainIntensity: '#rain-intensity',
