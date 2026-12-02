@@ -222,6 +222,7 @@
   "footer": {
     "builtWith": "Built with ❤️ and Astro in Taiwan.",
     "loveLabel": "❤️",
+    "refreshQuote": "[Refresh]",
     "backToTop": "Back To Top ↑"
   },
   "settings": {

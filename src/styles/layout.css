@@ -178,32 +178,6 @@
   text-decoration-color: var(--fg);
 }
 
-.site-footer {
-  margin: 3rem 0 3rem;
-  padding: 1.4rem 1.4rem;
-  font-size: 0.8rem;
-  background: var(--bg-alt);
-}
-
-.foot-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.foot-grid .col {
-  flex: 1 1 180px;
-}
-
-.align-right {
-  text-align: right;
-}
-
-#scroll-top {
-  width: 100%;
-  justify-content: center;
-}
-
 /* Responsive layout adjustments */
 @media (min-width: 860px) {
   .content {
@@ -231,8 +205,5 @@
     width: 100%;
     height: auto;
     max-width: 320px;
-  }
-  .align-right {
-    text-align: left;
   }
 }

@@ -222,6 +222,7 @@
   "footer": {
     "builtWith": "在台灣用 ❤️ 與 Astro 製作。",
     "loveLabel": "❤️",
+    "refreshQuote": "[重新整理]",
     "backToTop": "回到頁首 ↑"
   },
   "settings": {

@@ -1,0 +1,314 @@
+/**
+ * Site footer layout, badges, quote, and floating back-to-top control.
+ */
+
+:root {
+  --footer-glow: #c3dcff;
+}
+
+html[data-theme="light"] {
+  --footer-glow: #66502f;
+}
+
+html[data-theme="newspaper"] {
+  --footer-glow: #805130;
+}
+
+.site-footer {
+  width: 100vw;
+  min-height: 100svh;
+  margin: 5rem calc((100% - 100vw) / 2) 0;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem) 0;
+  font-size: 0.8rem;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line-alt);
+  border-bottom: 1px solid var(--line-alt);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.footer-brand {
+  width: min(100%, 1220px);
+  margin: auto auto 0;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.footer-brand-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.footer-brand-svg text {
+  fill: none;
+  font-family: var(--sans);
+  font-size: 300px;
+  font-weight: 750;
+  letter-spacing: -8px;
+  text-anchor: start;
+  paint-order: stroke;
+}
+
+.footer-brand-svg .footer-brand-development {
+  font-size: 270px;
+  letter-spacing: -9px;
+}
+
+.footer-brand-outline {
+  stroke: var(--line-alt);
+  stroke-width: 2.5px;
+}
+
+.footer-brand-highlight {
+  fill: none;
+  stroke: url(#footer-cursor-glow);
+  stroke-linejoin: round;
+  stroke-width: 2px;
+  opacity: 0;
+  transition: opacity 90ms ease-out;
+  pointer-events: none;
+}
+
+.footer-brand.is-active .footer-brand-highlight {
+  opacity: 0.55;
+}
+
+.foot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100%, 1220px);
+  margin: 0 auto;
+  order: -1;
+}
+
+.footer-meta {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.footer-meta p {
+  margin: 0;
+}
+
+.footer-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.footer-badge {
+  display: block;
+  flex: 0 0 88px;
+  width: 88px;
+  height: 31px;
+  line-height: 0;
+}
+
+.footer-badge img {
+  display: none;
+  width: 88px;
+  height: 31px;
+}
+
+.footer-badge img.footer-badge-black,
+.footer-badge img.footer-badge-macos,
+.footer-badge img.footer-badge-best-viewed {
+  display: block;
+}
+
+.footer-badge-white {
+  display: none;
+}
+
+.footer-copyright {
+  font-size: 0.82rem;
+}
+
+.footer-quote {
+  max-width: min(58%, 720px);
+  margin: 0;
+  text-align: right;
+}
+
+.footer-quote[hidden] {
+  display: none;
+}
+
+.footer-quote-text {
+  margin: 0;
+  color: var(--fg-soft);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(0.95rem, 1.45vw, 1.2rem);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.footer-quote-attribution {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-quote-attribution cite {
+  color: var(--fg-soft);
+  font-family: var(--sans);
+  font-size: 1.0rem;
+  letter-spacing: normal;
+  font-style: normal;
+  text-transform: none;
+}
+
+.footer-quote-attribution strong {
+  font-weight: 700;
+}
+
+.footer-quote-refresh {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: color var(--transition), opacity var(--transition);
+}
+
+.footer-quote-refresh:hover,
+.footer-quote-refresh:focus-visible {
+  color: var(--fg);
+}
+
+.footer-quote-refresh:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.footer-quote-refresh[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.scroll-top-fab {
+  position: fixed;
+  right: 1.6rem;
+  bottom: calc(1.6rem + 38px + 0.6rem);
+  z-index: 1000;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-alt);
+  border-radius: 50%;
+  background: var(--bg-alt);
+  color: var(--muted);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease, color var(--transition), border-color var(--transition);
+}
+
+.scroll-top-fab.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.scroll-top-fab:hover,
+.scroll-top-fab:focus-visible {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+.scroll-top-fab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .site-footer {
+    min-height: auto;
+    padding: 1.5rem 1.2rem 0;
+  }
+
+  .footer-brand {
+    width: 100%;
+    margin: 3.5rem auto 0;
+  }
+
+  .footer-brand-svg text {
+    font-size: 260px;
+    letter-spacing: -6px;
+  }
+
+  .footer-brand-svg .footer-brand-development {
+    font-size: 200px;
+    letter-spacing: -6px;
+  }
+
+  .foot-grid {
+    flex-direction: column;
+  }
+
+  .footer-quote {
+    max-width: none;
+    text-align: left;
+  }
+
+  .footer-quote-attribution {
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+}
+
+html[data-theme="light"] .footer-brand.is-active .footer-brand-highlight,
+html[data-theme="newspaper"] .footer-brand.is-active .footer-brand-highlight {
+  opacity: 0.68;
+}
+
+html[data-theme="light"] .scroll-top-fab {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+html[data-theme="newspaper"] .scroll-top-fab {
+  background: #000;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+  color: #fff;
+}
+
+html[data-theme="light"] .footer-badge-white,
+html[data-theme="newspaper"] .footer-badge-white {
+  display: block;
+}
+
+html[data-theme="light"] .footer-badge-black,
+html[data-theme="newspaper"] .footer-badge-black {
+  display: none;
+}
+
+html[data-theme="newspaper"] .footer-meta .footer-copyright {
+  font-size: 0.82rem;
+}

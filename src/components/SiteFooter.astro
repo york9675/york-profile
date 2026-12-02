@@ -9,18 +9,72 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<footer class="site-footer frame" role="contentinfo">
+<footer class="site-footer" id="site-footer" role="contentinfo">
+  <div class="footer-brand" id="footer-brand">
+    <svg
+      id="footer-brand-svg"
+      class="footer-brand-svg"
+      viewBox="0 0 1600 575"
+      role="img"
+      aria-label="York Development"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <radialGradient id="footer-cursor-glow" cx="-200" cy="-200" r="225" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="var(--footer-glow)" stop-opacity="0.84" />
+          <stop offset="0.45" stop-color="var(--footer-glow)" stop-opacity="0.54" />
+          <stop offset="1" stop-color="var(--footer-glow)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g class="footer-brand-outline">
+        <text class="footer-brand-york" x="0" y="244">York</text>
+        <text class="footer-brand-development" x="0" y="520">Development</text>
+      </g>
+      <g class="footer-brand-highlight">
+        <text class="footer-brand-york" x="0" y="244">York</text>
+        <text class="footer-brand-development" x="0" y="520">Development</text>
+      </g>
+    </svg>
+  </div>
+
   <div class="foot-grid">
-    <div class="col">
-      <p class="mono small">&copy; <span id="year"></span> York Development</p>
-    </div>
-    <div class="col">
+    <div class="footer-meta">
+      <p class="mono small footer-copyright">&copy; <span id="year"></span> York Development</p>
       <p class="small muted">{t.builtWith}</p>
+      <div class="footer-badges">
+        <a class="footer-badge" href="https://madebyhuman.iamjarl.com" target="_blank" rel="noopener noreferrer">
+          <img class="footer-badge-white" src="https://madebyhuman.iamjarl.com/badges/co-created-white.svg" alt="Co-created with AI" width="88" height="31" loading="lazy" decoding="async" />
+          <img class="footer-badge-black" src="https://madebyhuman.iamjarl.com/badges/co-created-black.svg" alt="Co-created with AI" width="88" height="31" loading="lazy" decoding="async" />
+        </a>
+        <a class="footer-badge">
+          <img class="footer-badge-macos" src="https://88x31.nl/gifs/macosmade.gif" alt="Made with Macintosh" width="88" height="31" loading="lazy" decoding="async" />
+        </a>
+        <a class="footer-badge">
+          <img class="footer-badge-best-viewed" src="https://cyber.dabamos.de/88x31/bestvw.gif" alt="Best viewed" width="88" height="31" loading="lazy" decoding="async" />
+        </a>
+      </div>
     </div>
-    <div class="col align-right">
-      <button id="scroll-top" class="btn-plain small" type="button">{t.backToTop}</button>
-    </div>
+    <figure class="footer-quote" id="footer-quote" hidden aria-live="polite">
+      <blockquote class="footer-quote-text" id="footer-quote-text"></blockquote>
+      <figcaption class="footer-quote-attribution">
+        <cite><span aria-hidden="true">— </span><strong id="footer-quote-author"></strong></cite>
+        <button type="button" class="footer-quote-refresh" id="footer-quote-refresh" aria-busy="false">
+          {t.refreshQuote}
+        </button>
+      </figcaption>
+    </figure>
   </div>
 </footer>
+
+<button
+  id="scroll-top"
+  class="scroll-top-fab"
+  type="button"
+  aria-label={t.backToTop}
+  aria-hidden="true"
+  tabindex="-1"
+>
+  <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
 
 <SiteFooterIsland client:idle />

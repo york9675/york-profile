@@ -276,7 +276,6 @@ html[data-theme="newspaper"] .np-status .np-error-dot {
   background: #8b8b8b !important;
 }
 
-
 html[data-theme="newspaper"] .np-art {
   filter: grayscale(1) contrast(1.2) sepia(0.2);
   border: 1.5px solid #000;
@@ -330,13 +329,6 @@ html[data-theme="newspaper"] .avatar {
   padding: 4px;
   background: #fff !important;
   border-radius: 0 !important;
-}
-
-/* Footers */
-html[data-theme="newspaper"] .site-footer {
-  border: 1px solid var(--line);
-  padding-top: 2rem;
-  margin-top: 2.5rem;
 }
 
 /* Small caps for metadata */
