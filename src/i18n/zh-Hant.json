@@ -84,7 +84,7 @@
         "heading": "硬體與動手實作經驗",
         "hackintosh": [
           "Hackintosh",
-          "有在非 Apple 硬體上安裝與維護 macOS 的經驗。"
+          "我在 AMD 筆電上打造了支援 GPU 加速的 macOS，讀了大量文件與論壇文章後自行製作 EFI，並非使用預先製作的 EFI。"
         ],
         "raspberryPi": [
           "Raspberry Pi 5 (8GB)",

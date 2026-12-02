@@ -84,7 +84,7 @@
         "heading": "ハードウェアとものづくり経験",
         "hackintosh": [
           "Hackintosh",
-          "Apple 以外のハードウェアで macOS を構築・保守した経験があります。"
+          "AMD 搭載ノート PC で GPU アクセラレーションに対応した macOS 環境を構築しました。膨大なドキュメントやフォーラムを読み、自作 EFI を作成しました（既成の EFI は使用していません）。"
         ],
         "raspberryPi": [
           "Raspberry Pi 5 (8GB)",

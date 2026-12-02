@@ -84,7 +84,7 @@
         "heading": "Hardware & Tinkering (Hands-on Experience)",
         "hackintosh": [
           "Hackintosh",
-          "Experience in building and maintaining macOS on non-Apple hardware."
+          "Built macOS on an AMD laptop with GPU acceleration, creating my own EFI after reading extensive documentation and forum discussions instead of using a prebuilt one."
         ],
         "raspberryPi": [
           "Raspberry Pi 5 (8GB)",
