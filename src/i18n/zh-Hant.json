@@ -59,26 +59,11 @@
       },
       "stack": {
         "heading": "經驗 / 學習",
-        "languages": [
-          "程式語言",
-          "JavaScript、TypeScript、Swift、Python、Java、C、C++。"
-        ],
-        "frameworks": [
-          "框架",
-          "SwiftUI、Electron、Astro。"
-        ],
-        "databases": [
-          "資料庫",
-          "PostgreSQL、MongoDB。"
-        ],
-        "cloud": [
-          "雲端 / 基礎架構",
-          "Amazon Web Services (AWS)、Cloudflare。"
-        ],
-        "operatingSystems": [
-          "作業系統",
-          "macOS、Ubuntu、Debian、Windows、Rocky Linux。"
-        ]
+        "languages": "程式語言",
+        "frameworks": "框架",
+        "databases": "資料庫",
+        "cloud": "雲端 / 基礎架構",
+        "operatingSystems": "作業系統"
       },
       "hardware": {
         "heading": "硬體與動手實作經驗",

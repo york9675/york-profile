@@ -59,26 +59,11 @@
       },
       "stack": {
         "heading": "Experience / Learning",
-        "languages": [
-          "Languages",
-          "JavaScript, TypeScript, Swift, Python, Java, C, and C++."
-        ],
-        "frameworks": [
-          "Frameworks",
-          "SwiftUI, Electron, and Astro."
-        ],
-        "databases": [
-          "Databases",
-          "PostgreSQL and MongoDB."
-        ],
-        "cloud": [
-          "Cloud / Infrastructure",
-          "Amazon Web Services (AWS) and Cloudflare."
-        ],
-        "operatingSystems": [
-          "Operating Systems",
-          "macOS, Ubuntu, Debian, Windows, and Rocky Linux."
-        ]
+        "languages": "Languages",
+        "frameworks": "Frameworks",
+        "databases": "Databases",
+        "cloud": "Cloud / Infrastructure",
+        "operatingSystems": "Operating Systems"
       },
       "hardware": {
         "heading": "Hardware & Tinkering (Hands-on Experience)",

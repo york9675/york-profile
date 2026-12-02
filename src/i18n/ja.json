@@ -59,26 +59,11 @@
       },
       "stack": {
         "heading": "経験 / 学習中",
-        "languages": [
-          "言語",
-          "JavaScript、TypeScript、Swift、Python、Java、C、C++。"
-        ],
-        "frameworks": [
-          "フレームワーク",
-          "SwiftUI、Electron、Astro。"
-        ],
-        "databases": [
-          "データベース",
-          "PostgreSQL、MongoDB。"
-        ],
-        "cloud": [
-          "クラウド / インフラ",
-          "Amazon Web Services (AWS)、Cloudflare。"
-        ],
-        "operatingSystems": [
-          "オペレーティングシステム",
-          "macOS、Ubuntu、Debian、Windows、Rocky Linux。"
-        ]
+        "languages": "言語",
+        "frameworks": "フレームワーク",
+        "databases": "データベース",
+        "cloud": "クラウド / インフラ",
+        "operatingSystems": "オペレーティングシステム"
       },
       "hardware": {
         "heading": "ハードウェアとものづくり経験",

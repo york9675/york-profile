@@ -1,6 +1,7 @@
 ---
 import AboutSectionIsland from './islands/AboutSectionIsland';
 import { profileLinks } from '../data/config';
+import logos from '@iconify-json/logos/icons.json';
 import type { UiStrings } from '../i18n/ui';
 
 interface Props {
@@ -10,6 +11,40 @@ interface Props {
 const { t } = Astro.props;
 const projectParts = t.tech.projectsTemplate.split(/\{(github|yorkDevelopment)\}/g);
 const aviationParts = t.aviation.simTemplate.split(/\{(volanta)\}/g);
+const techIcons = logos.icons as Record<string, { body: string; width?: number; height?: number }>;
+const techIconSizes: Record<string, [number, number]> = {
+  aws: [256, 153],
+  'cloudflare-icon': [256, 117]
+};
+
+const techStackGroups = [
+  {
+    label: t.tech.stack.languages,
+    items: [
+      ['JavaScript', 'javascript'], ['TypeScript', 'typescript-icon'], ['Swift', 'swift'],
+      ['Python', 'python'], ['Java', 'java'], ['C', 'c'], ['C++', 'c-plusplus']
+    ]
+  },
+  {
+    label: t.tech.stack.frameworks,
+    items: [['SwiftUI', 'swift'], ['Electron', 'electron'], ['Astro', 'astro-icon']]
+  },
+  {
+    label: t.tech.stack.databases,
+    items: [['PostgreSQL', 'postgresql'], ['MongoDB', 'mongodb-icon']]
+  },
+  {
+    label: t.tech.stack.cloud,
+    items: [['Amazon Web Services (AWS)', 'aws'], ['Cloudflare', 'cloudflare-icon']]
+  },
+  {
+    label: t.tech.stack.operatingSystems,
+    items: [
+      ['macOS', 'macos-icon'], ['Ubuntu', 'ubuntu'], ['Debian', 'debian'],
+      ['Windows', 'microsoft-windows-icon'], ['Rocky Linux', 'rocky-linux-icon']
+    ]
+  }
+];
 
 const recommendedArtistGroups = [
   {
@@ -75,11 +110,27 @@ const recommendedArtistGroups = [
             <summary class="expand-summary">{t.tech.stack.heading}</summary>
             <div class="expand-body">
               <dl class="expand-list">
-                <div class="expand-item"><dt>{t.tech.stack.languages[0]}</dt><dd>{t.tech.stack.languages[1]}</dd></div>
-                <div class="expand-item"><dt>{t.tech.stack.frameworks[0]}</dt><dd>{t.tech.stack.frameworks[1]}</dd></div>
-                <div class="expand-item"><dt>{t.tech.stack.databases[0]}</dt><dd>{t.tech.stack.databases[1]}</dd></div>
-                <div class="expand-item"><dt>{t.tech.stack.cloud[0]}</dt><dd>{t.tech.stack.cloud[1]}</dd></div>
-                <div class="expand-item"><dt>{t.tech.stack.operatingSystems[0]}</dt><dd>{t.tech.stack.operatingSystems[1]}</dd></div>
+                {techStackGroups.map(({ label, items }) => (
+                  <div class="expand-item">
+                    <dt>{label}</dt>
+                    <dd class="stack-techs">
+                      {items.map(([name, iconName], index) => {
+                        const icon = techIcons[iconName];
+                        const [width, height] = techIconSizes[iconName] ?? [
+                          icon.width ?? icon.height ?? 256,
+                          icon.height ?? icon.width ?? 256
+                        ];
+
+                        return (
+                          <span class="stack-tech">
+                            <svg class="stack-tech-icon" data-icon={iconName} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false" set:html={icon.body} />
+                            <span>{name}</span>{index < items.length - 1 ? ',' : ''}
+                          </span>
+                        );
+                      })}
+                    </dd>
+                  </div>
+                ))}
               </dl>
             </div>
           </details>
