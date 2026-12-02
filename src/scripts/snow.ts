@@ -55,7 +55,8 @@ export function initSnow() {
   let animId: number | null = null;
   let clearAnim: ClearAnimation | null = null;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let enabled = localStorage.getItem(STORAGE_KEYS.snowEnabled) === 'true' && !prefersReducedMotion;
+  const snowPreference = localStorage.getItem(STORAGE_KEYS.snowEnabled);
+  let enabled = (snowPreference === null || snowPreference === 'true') && !prefersReducedMotion;
   let intensity = Number(localStorage.getItem(STORAGE_KEYS.snowIntensity) || SNOW_DEFAULT_INTENSITY);
   const CLEAR_DURATION = 900;
 

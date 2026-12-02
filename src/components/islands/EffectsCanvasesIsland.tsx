@@ -8,7 +8,8 @@ function normalizePrecipitationState() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rainPref = localStorage.getItem(STORAGE_KEYS.rainEnabled);
   const rainEnabled = rainPref === 'true' && !prefersReduced;
-  const snowEnabled = localStorage.getItem(STORAGE_KEYS.snowEnabled) === 'true';
+  const snowPref = localStorage.getItem(STORAGE_KEYS.snowEnabled);
+  const snowEnabled = (snowPref === null || snowPref === 'true') && !prefersReduced;
 
   if (rainEnabled && snowEnabled) {
     window._toggleSnow?.();
