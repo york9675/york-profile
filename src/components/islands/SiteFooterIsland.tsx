@@ -85,48 +85,77 @@ function initFooterQuote() {
 }
 
 function initFooterGlow() {
-  const brand = document.querySelector<HTMLElement>('#footer-brand');
+  const footer = document.querySelector<HTMLElement>('#site-footer');
   const svg = document.querySelector<SVGSVGElement>('#footer-brand-svg');
-  const gradient = svg?.querySelector<SVGRadialGradientElement>('#footer-cursor-glow');
+  const spotlight = document.querySelector<HTMLElement>('#footer-spotlight');
 
-  if (!brand || !svg || !gradient) return;
+  if (!footer || !svg || !spotlight) return;
 
   const yearLines = svg.querySelectorAll<SVGTextElement>('.footer-brand-york');
   const developmentLines = svg.querySelectorAll<SVGTextElement>('.footer-brand-development');
+  const compactLayout = window.matchMedia('(max-width: 640px)');
   const configureLayout = () => {
-    const compact = window.matchMedia('(max-width: 640px)').matches;
-    const width = compact ? 1000 : 1600;
-    const height = compact ? 540 : 575;
+    const compact = compactLayout.matches;
+    const height = compact ? 630 : 640;
+    const developmentY = compact ? 578 : 585;
+    const fontSize = compact ? 260 : 300;
 
-    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     yearLines.forEach((line) => line.setAttribute('y', compact ? '220' : '244'));
     developmentLines.forEach((line) => {
-      line.setAttribute('y', compact ? '495' : '520');
-      line.setAttribute('textLength', String(width - 40));
-      line.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+      line.setAttribute('y', String(developmentY));
+      line.removeAttribute('textLength');
+      line.removeAttribute('lengthAdjust');
     });
-    gradient.setAttribute('r', compact ? '245' : '225');
+
+    const textBounds = developmentLines[0]?.getBBox();
+    const textWidth = textBounds?.width || developmentLines[0]?.getComputedTextLength() || (compact ? 1000 : 1800);
+    const viewBoxX = (textBounds?.x ?? 0) - 1.5;
+    const width = Math.ceil(textWidth + 3);
+    svg.setAttribute('viewBox', `${viewBoxX} 0 ${width} ${height}`);
+
+    if (textBounds) {
+      const bottomAdjustment = height - 1.25 - textBounds.y - textBounds.height;
+      const finalDevelopmentY = developmentY + bottomAdjustment;
+      developmentLines.forEach((line) => {
+        line.setAttribute('y', String(finalDevelopmentY));
+      });
+      yearLines.forEach((line) => {
+        line.setAttribute('y', String(finalDevelopmentY - fontSize * 0.9));
+      });
+    }
   };
 
   configureLayout();
-  window.addEventListener('resize', configureLayout, { passive: true });
+  compactLayout.addEventListener('change', configureLayout);
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  brand.addEventListener('pointermove', (event) => {
+  let pointerX = 0;
+  let pointerY = 0;
+  let spotlightFrame: number | null = null;
+
+  footer.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'touch') return;
 
-    const bounds = svg.getBoundingClientRect();
-    const { width, height } = svg.viewBox.baseVal;
-    const x = ((event.clientX - bounds.left) / bounds.width) * width;
-    const y = ((event.clientY - bounds.top) / bounds.height) * height;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (spotlightFrame !== null) return;
 
-    gradient.setAttribute('cx', x.toFixed(1));
-    gradient.setAttribute('cy', y.toFixed(1));
-    brand.classList.add('is-active');
+    spotlightFrame = window.requestAnimationFrame(() => {
+      spotlightFrame = null;
+      const bounds = footer.getBoundingClientRect();
+      const x = pointerX - bounds.left;
+      const y = pointerY - bounds.top;
+      spotlight.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      if (!footer.classList.contains('is-spotlight-active')) footer.classList.add('is-spotlight-active');
+    });
   }, { passive: true });
 
-  brand.addEventListener('pointerleave', () => brand.classList.remove('is-active'));
+  footer.addEventListener('pointerleave', () => {
+    if (spotlightFrame !== null) window.cancelAnimationFrame(spotlightFrame);
+    spotlightFrame = null;
+    footer.classList.remove('is-spotlight-active');
+  });
 }
 
 export default function SiteFooterIsland() {

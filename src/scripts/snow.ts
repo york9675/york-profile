@@ -53,6 +53,7 @@ export function initSnow() {
   let snowBanks: number[] = [];
   let smoothedSnowBanks: number[] = [];
   let animId: number | null = null;
+  let lastFrameTime: number | null = null;
   let clearAnim: ClearAnimation | null = null;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const snowPreference = localStorage.getItem(STORAGE_KEYS.snowEnabled);
@@ -222,8 +223,12 @@ export function initSnow() {
     }
   }
 
-  function draw() {
-    const now = performance.now();
+  function draw(now: number) {
+    const deltaScale = lastFrameTime === null
+      ? 1
+      : Math.min((now - lastFrameTime) / (1000 / 60), 4);
+    lastFrameTime = now;
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (clearAnim) {
       updateClearAnimation(now);
@@ -232,8 +237,8 @@ export function initSnow() {
     }
 
     for (const flake of flakes) {
-      flake.y += flake.speed * (0.62 + intensity / 180);
-      flake.x += Math.sin(now * flake.swayFreq + flake.phase) * flake.driftAmp;
+      flake.y += flake.speed * (0.62 + intensity / 180) * deltaScale;
+      flake.x += Math.sin(now * flake.swayFreq + flake.phase) * flake.driftAmp * deltaScale;
 
       if (flake.x < -8) flake.x = canvas.width + 8;
       if (flake.x > canvas.width + 8) flake.x = -8;
@@ -263,8 +268,9 @@ export function initSnow() {
     if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) resize();
     if (!flakes.length) spawnFlakes();
     canvas.style.opacity = '1';
-    function loop() {
-      draw();
+    lastFrameTime = null;
+    function loop(now: number) {
+      draw(now);
       animId = requestAnimationFrame(loop);
     }
     animId = requestAnimationFrame(loop);
@@ -273,6 +279,7 @@ export function initSnow() {
   function stop() {
     if (animId !== null) window.cancelAnimationFrame(animId);
     animId = null;
+    lastFrameTime = null;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     canvas.style.opacity = '0';
   }

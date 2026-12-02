@@ -10,29 +10,19 @@ const { t } = Astro.props;
 ---
 
 <footer class="site-footer" id="site-footer" role="contentinfo">
+  <span class="footer-spotlight" id="footer-spotlight" aria-hidden="true"></span>
   <div class="footer-brand" id="footer-brand">
     <svg
       id="footer-brand-svg"
       class="footer-brand-svg"
-      viewBox="0 0 1600 575"
+      viewBox="0 0 1800 640"
       role="img"
       aria-label="York Development"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <defs>
-        <radialGradient id="footer-cursor-glow" cx="-200" cy="-200" r="225" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="var(--footer-glow)" stop-opacity="0.84" />
-          <stop offset="0.45" stop-color="var(--footer-glow)" stop-opacity="0.54" />
-          <stop offset="1" stop-color="var(--footer-glow)" stop-opacity="0" />
-        </radialGradient>
-      </defs>
       <g class="footer-brand-outline">
-        <text class="footer-brand-york" x="0" y="244">York</text>
-        <text class="footer-brand-development" x="0" y="520">Development</text>
-      </g>
-      <g class="footer-brand-highlight">
-        <text class="footer-brand-york" x="0" y="244">York</text>
-        <text class="footer-brand-development" x="0" y="520">Development</text>
+        <text class="footer-brand-york" x="0" y="300">York</text>
+        <text class="footer-brand-development" x="0" y="585">Development</text>
       </g>
     </svg>
   </div>
@@ -47,7 +37,7 @@ const { t } = Astro.props;
           <img class="footer-badge-black" src="https://madebyhuman.iamjarl.com/badges/co-created-black.svg" alt="Co-created with AI" width="88" height="31" loading="lazy" decoding="async" />
         </a>
         <a class="footer-badge">
-          <img class="footer-badge-macos" src="https://88x31.nl/gifs/macosmade.gif" alt="Made with Macintosh" width="88" height="31" loading="lazy" decoding="async" />
+          <img class="footer-badge-macos" src="https://cyber.dabamos.de/88x31/macos_mov.gif" alt="Made with Macintosh" width="88" height="31" loading="lazy" decoding="async" />
         </a>
         <a class="footer-badge">
           <img class="footer-badge-best-viewed" src="https://cyber.dabamos.de/88x31/bestvw.gif" alt="Best viewed" width="88" height="31" loading="lazy" decoding="async" />
@@ -74,7 +64,9 @@ const { t } = Astro.props;
   aria-hidden="true"
   tabindex="-1"
 >
-  <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 19V5m-6 6 6-6 6 6" />
+  </svg>
 </button>
 
 <SiteFooterIsland client:idle />
