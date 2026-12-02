@@ -6,14 +6,6 @@
   --footer-spotlight-color: #dce8ff;
 }
 
-html[data-theme="light"] {
-  --footer-spotlight-color: #ffd765;
-}
-
-html[data-theme="newspaper"] {
-  --footer-spotlight-color: #ffcb75;
-}
-
 .site-footer {
   position: relative;
   width: 100vw;
@@ -148,7 +140,7 @@ html[data-theme="newspaper"] {
 }
 
 .footer-quote {
-  max-width: min(58%, 720px);
+  max-width: min(64%, 840px);
   margin: 0;
   text-align: right;
 }
@@ -305,9 +297,9 @@ html[data-theme="newspaper"] {
   }
 }
 
-html[data-theme="light"] .site-footer.is-spotlight-active .footer-spotlight,
-html[data-theme="newspaper"] .site-footer.is-spotlight-active .footer-spotlight {
-  opacity: 0.55;
+html[data-theme="light"] .footer-spotlight,
+html[data-theme="newspaper"] .footer-spotlight {
+  display: none;
 }
 
 html[data-theme="light"] .scroll-top-fab {
