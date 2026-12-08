@@ -28,6 +28,14 @@
       "source": "starwind-ui/skills",
       "sourceType": "github"
     },
+    "typescript-refactor": {
+      "commit": "cf93c57cac89d6fc3e4194686000411567f5caf3",
+      "computedHash": "fc61cb2ecec922ecf331581d6bb0356e483e9bfa754e85d09c46648d312ee045",
+      "installMode": "copy",
+      "skillPath": "skills/.experimental/typescript-refactor/SKILL.md",
+      "source": "pproenca/dot-skills",
+      "sourceType": "github"
+    },
     "ui-ux-pro-max": {
       "commit": "ad81b313fe9708039bde40a286605540bab736e9",
       "computedHash": "608f852279c8d796c1e59ddb5a020c1d4f50918d4fea47fe0a8bc6571729cf59",
