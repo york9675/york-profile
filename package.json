@@ -1,7 +1,7 @@
 {
   "name": "york-profile",
   "type": "module",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "private": true,
   "packageManager": "pnpm@12.26.0",
   "productName": "York Profile",
