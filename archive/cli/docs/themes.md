@@ -75,7 +75,7 @@ The shared registry automatically supplies settings selection, live preview, `th
 Run the automated contract check:
 
 ```sh
-pnpm verify:cli:themes
+node archive/cli/scripts/verify-themes.mjs
 ```
 
 It verifies:

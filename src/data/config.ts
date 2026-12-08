@@ -6,7 +6,6 @@ import packageJson from '../../package.json';
 
 const githubProfile = packageJson.author.url.replace(/\/$/, '');
 const projectRepository = packageJson.homepage;
-const projectDefaultBranch = 'main';
 
 export const profileLinks = {
   /**
@@ -33,9 +32,7 @@ export const profileLinks = {
 } as const;
 
 export const projectLinks = {
-  documentation: `${projectRepository}/blob/${projectDefaultBranch}/src/scripts/cli/docs/cli-development.md`,
-  issues: packageJson.bugs.url,
-  newPullRequest: `${projectRepository}/compare`
+  issues: packageJson.bugs.url
 } as const;
 
 export const profileHandles = {

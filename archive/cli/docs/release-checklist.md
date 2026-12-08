@@ -1,5 +1,7 @@
 # CLI release checklist
 
+> Historical checklist. The CLI is archived and no longer has a live route or release workflow.
+
 [← Documentation table of contents](./cli-development.md)
 
 ## Table of Contents
@@ -14,18 +16,17 @@
 
 ## Automated release gate
 
-Use pnpm and run:
+The former `pnpm verify:cli` command was removed from the main project. The archived theme contract can still be checked from the repository root:
 
 ```sh
-pnpm verify:cli
+node archive/cli/scripts/verify-themes.mjs
 ```
 
-This runs theme contract verification, Astro diagnostics, ESLint, and the production build. Expected results:
+This checks the archived theme contract only. Expected results:
 
 - all registered themes are complete and pass contrast checks;
-- Astro reports zero errors, warnings, and hints;
-- ESLint reports no errors;
-- every static route, including `/cli`, builds successfully.
+- the stylesheet has no unregistered theme blocks;
+- every theme defines all required color variables.
 
 Use `git diff --check` to catch whitespace errors before committing.
 
@@ -91,7 +92,6 @@ Use `git diff --check` to catch whitespace errors before committing.
 - Keep the change focused and preserve unrelated work in the tree.
 - Update the relevant focused documentation when an API or behavior changes.
 - Include manual test notes for keyboard, persistence, or TUI changes.
-- Include the `pnpm verify:cli` result in the pull-request description.
-- Open the repository and pull-request links from the in-terminal `sdk` command.
+- The CLI `sdk` command and its contribution flow are archived with the project.
 
 [Themes and styling ←](./themes.md) · [Back to documentation hub](./cli-development.md)

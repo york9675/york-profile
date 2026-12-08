@@ -1,10 +1,10 @@
 # York Profile CLI development
 
-This is the documentation hub for developing the fullscreen web terminal at `/cli`.
+This is the archived documentation hub for York Profile CLI. The terminal was removed from the live site, so `/cli` is no longer served. Paths below are relative to `archive/cli/`.
 
 ## Table of Contents
 
-- [Quick start](#quick-start)
+- [Archived source](#archived-source)
 - [Architecture](#architecture)
 - [Module boundaries](#module-boundaries)
 - [Command development](./commands.md)
@@ -28,27 +28,14 @@ This is the documentation hub for developing the fullscreen web terminal at `/cl
   - Automated verification
   - Pull-request preparation
 
-## Quick start
+## Archived source
 
-Use the repository's pnpm version for local development:
-
-```sh
-pnpm install
-pnpm dev
-```
-
-Astro prints the active `Local` URL when the development server starts. Open that URL's `/cli` path. 
-
-Choose the focused guide for the feature you are changing, then run the complete release gate before opening a pull request:
-
-```sh
-pnpm verify:cli
-```
+The archived page is not included in the Astro build and there is no active CLI development or release workflow. The source and guides are retained for reference.
 
 ## Architecture
 
 ```text
-src/scripts/cli.ts                    Stable browser entry point
+src/scripts/cli.ts                    Browser entry point
 src/scripts/cli/
 ├── app.ts                            Shell state, authentication, keyboard routing
 ├── config.ts                         Defaults, themes, storage keys, initial files
@@ -74,8 +61,8 @@ src/scripts/cli/
     └── top.ts                        Task monitor application
 
 src/styles/cli.css                    Terminal, theme, and TUI styles
-src/pages/cli.astro                   `/cli` page markup and build metadata
-scripts/verify-cli-themes.mjs         Theme completeness and contrast check
+src/pages/cli.astro                   Former `/cli` page markup and build metadata
+scripts/verify-themes.mjs             Theme completeness and contrast check
 ```
 
 `commands/index.ts` is the only command registry. Help output, command highlighting, autocomplete, manuals, and execution are all derived from it.
@@ -88,7 +75,7 @@ scripts/verify-cli-themes.mjs         Theme completeness and contrast check
 - Keep browser formatting and feature detection in `system.ts`.
 - Keep shared identity, routes, defaults, and accepted values in `config.ts`. Astro also imports this module while rendering, so it must not access `window`, `document`, `navigator`, or `localStorage` at module scope.
 - Keep storage reads and writes in `storage.ts`; commands should use `CommandContext`.
-- Keep profile and repository URLs in `src/data/config.ts` and reuse them through CLI configuration instead of hard-coding copies.
+- Keep profile and repository URLs in the website's `src/data/config.ts` and reuse them through CLI configuration instead of hard-coding copies.
 
 ## Documentation maintenance
 

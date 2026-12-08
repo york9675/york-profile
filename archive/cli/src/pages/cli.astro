@@ -1,11 +1,15 @@
 ---
-import PageShell from '../layouts/PageShell.astro';
-import { appInfo, profile } from '../data/app';
+import PageShell from '../../../../src/layouts/PageShell.astro';
+import { appInfo, profile } from '../../../../src/data/app';
 import { cliConfig } from '../scripts/cli/config';
-import packageJson from '../../package.json';
+import packageJson from '../../../../package.json';
 import '../styles/cli.css';
 
 const cleanVersion = (version: string) => version.replace(/^[^\d]*/, '');
+const packageCount = new Set([
+  ...Object.keys(packageJson.dependencies),
+  ...Object.keys(packageJson.devDependencies)
+]).size;
 ---
 
 <PageShell title={`${cliConfig.name} — ${profile.name}'s web terminal`} description="An interactive web terminal hidden inside York's profile." lang="en">
@@ -20,7 +24,7 @@ const cleanVersion = (version: string) => version.replace(/^[^\d]*/, '');
     data-astro-version={appInfo.astroVersion}
     data-preact-version={cleanVersion(packageJson.dependencies.preact)}
     data-typescript-version={cleanVersion(packageJson.devDependencies.typescript)}
-    data-package-count={appInfo.packageCount}
+    data-package-count={packageCount}
   >
     <section class="terminal-screen" data-terminal-screen aria-label={`${cliConfig.name} web terminal`}>
       <div class="terminal-output" data-terminal-output role="log" aria-live="polite" aria-relevant="additions"></div>

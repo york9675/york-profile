@@ -1,5 +1,5 @@
-import { profile } from '../../data/app';
-import { nowPlayingConfig, profileLinks, projectLinks } from '../../data/config';
+import { profile } from '../../../../../src/data/app';
+import { nowPlayingConfig, profileLinks } from '../../../../../src/data/config';
 import type { FileSystemSnapshot } from './types';
 
 export const cliConfig = {
@@ -8,11 +8,11 @@ export const cliConfig = {
   homeRoute: '/',
   userId: 524,
   historyLimit: 100,
-  documentationPath: 'src/scripts/cli/docs/cli-development.md',
+  documentationPath: 'archive/cli/docs/cli-development.md',
   repositoryLabel: profileLinks.projectRepository.replace(/^https?:\/\//, ''),
   repositoryUrl: profileLinks.projectRepository,
-  documentationUrl: projectLinks.documentation,
-  pullRequestUrl: projectLinks.newPullRequest
+  documentationUrl: `${profileLinks.projectRepository}/blob/main/archive/cli/docs/cli-development.md`,
+  pullRequestUrl: `${profileLinks.projectRepository}/compare`
 } as const;
 
 export const serviceUrls = {
