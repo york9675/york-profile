@@ -8,24 +8,17 @@ import { SELECTORS, THEMES, STORAGE_KEYS } from './constants';
 let isThemeInitialized = false;
 
 function applyTheme(mode: string) {
-  try {
-    if (mode === THEMES.system) {
-      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-      if (prefersLight) {
-        document.documentElement.setAttribute('data-theme', THEMES.light);
-      } else {
-        document.documentElement.removeAttribute('data-theme');
-      }
-    } else if (mode === THEMES.light) {
+  if (mode === THEMES.system) {
+    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    if (prefersLight) {
       document.documentElement.setAttribute('data-theme', THEMES.light);
-    } else if (mode === THEMES.newspaper) {
-      document.documentElement.setAttribute('data-theme', THEMES.newspaper);
     } else {
-      // dark
       document.documentElement.removeAttribute('data-theme');
     }
-  } catch (_e) {  // eslint-disable-line @typescript-eslint/no-unused-vars
-    // ignore
+  } else if (mode === THEMES.light || mode === THEMES.newspaper) {
+    document.documentElement.setAttribute('data-theme', mode);
+  } else {
+    document.documentElement.removeAttribute('data-theme');
   }
 }
 

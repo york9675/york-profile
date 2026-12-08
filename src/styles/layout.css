@@ -35,7 +35,6 @@
   height: 175px;
   object-fit: cover;
   border: 1px solid var(--line-alt);
-  image-rendering: -webkit-optimize-contrast;
   background: #111;
   border-radius: var(--radius-md);
 }

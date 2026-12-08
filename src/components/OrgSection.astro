@@ -21,10 +21,12 @@ const { t } = Astro.props;
         class="org-avatar"
         width="128"
         height="128"
+        widths={[128, 192, 256, 320, 460]}
+        sizes="(max-width: 432px) calc(100vw - 7rem), (max-width: 760px) 320px, 128px"
+        quality={95}
         loading="lazy"
         decoding="async"
         fetchpriority="low"
-        densities={[1.5, 2]}
       />
       <div class="org-text">
         <h4 class="org-name">York Development</h4>

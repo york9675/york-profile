@@ -28,7 +28,7 @@ export function initDiscordLinksPanelView() {
     discordView.removeAttribute('aria-hidden');
     void discordView.offsetWidth;
     linksPanel.classList.add('is-discord-view');
-    discordHeading.focus();
+    discordHeading.focus({ preventScroll: true });
   };
 
   const showMainView = () => {
@@ -42,7 +42,7 @@ export function initDiscordLinksPanelView() {
     window.setTimeout(() => {
       if (!linksPanel.classList.contains('is-discord-view')) {
         discordView.hidden = true;
-        discordTrigger.focus();
+        discordTrigger.focus({ preventScroll: true });
       }
     }, 260);
   };

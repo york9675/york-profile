@@ -4,8 +4,8 @@ import { $ } from './utils';
 const QUOTE_API = 'https://dummyjson.com/quotes/random';
 
 type QuoteResponse = {
-  quote?: unknown;
-  author?: unknown;
+  quote?: string;
+  author?: string;
 };
 
 function initCopyrightYear() {
