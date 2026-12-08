@@ -4,7 +4,7 @@
 
 .expand-section {
   border: 1px solid var(--line-alt);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 

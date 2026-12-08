@@ -1,8 +1,20 @@
 ---
-import EffectsCanvasesIsland from './islands/EffectsCanvasesIsland';
 ---
 
 <canvas id="rain-canvas" aria-hidden="true"></canvas>
 <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-<EffectsCanvasesIsland client:idle />
+<script>
+  import { STORAGE_KEYS } from '../scripts/constants';
+  import { initRain } from '../scripts/rain';
+  import { initSnow } from '../scripts/snow';
+
+  initRain();
+  initSnow();
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rainEnabled = localStorage.getItem(STORAGE_KEYS.rainEnabled) === 'true' && !prefersReducedMotion;
+  const snowEnabled = localStorage.getItem(STORAGE_KEYS.snowEnabled) === 'true' && !prefersReducedMotion;
+
+  if (rainEnabled && snowEnabled) window._toggleSnow?.();
+</script>

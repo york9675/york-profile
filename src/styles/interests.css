@@ -30,9 +30,13 @@
   --interest-tab-hover-bg: var(--surface-hover);
   --interest-tab-active-bg: #151515;
 
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   gap: 0.6rem;
+}
+
+.interest-block[data-tabs-ready] .interest-tabs {
+  display: flex;
 }
 
 .interest-tab {
@@ -43,13 +47,13 @@
   font-size: 0.78rem;
   letter-spacing: 1px;
   text-transform: uppercase;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: border-color var(--transition), color var(--transition), background var(--transition), transform var(--transition);
 }
 
 .interest-tab:hover,
-.interest-tab:focus {
+.interest-tab:focus-visible {
   border-color: var(--fg);
   background: var(--interest-tab-hover-bg);
 }
@@ -62,6 +66,10 @@
 
 .interest-panels {
   position: relative;
+  overflow: visible;
+}
+
+.interest-block[data-tabs-ready] .interest-panels {
   overflow-y: auto;
   max-height: 26rem;
   padding-right: 1px;
@@ -82,7 +90,7 @@
 }
 
 .interest-panel {
-  display: none;
+  display: flex;
   gap: 0.9rem;
   flex-direction: column;
   animation: interestFade 260ms cubic-bezier(.4, 0, .2, 1) both;
@@ -90,6 +98,19 @@
 
 .interest-panel.is-active {
   display: flex;
+}
+
+.interest-block[data-tabs-ready] .interest-panel {
+  display: none;
+}
+
+.interest-block[data-tabs-ready] .interest-panel.is-active {
+  display: flex;
+}
+
+.interest-block:not([data-tabs-ready]) .interest-panel + .interest-panel {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
 }
 
 .interest-panel p {
@@ -173,11 +194,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.artist-list span {
+.artist-list li {
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0.25rem 0.6rem;
   font-size: 0.8rem;
   color: var(--fg-soft);

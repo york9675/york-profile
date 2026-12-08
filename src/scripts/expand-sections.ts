@@ -109,8 +109,8 @@ export function initExpandSectionAnimations() {
   };
 
   disclosures.forEach(({ section, type }) => {
-    if (section.dataset.islandReady === 'true') return;
-    section.dataset.islandReady = 'true';
+    if (section.dataset.initialized === 'true') return;
+    section.dataset.initialized = 'true';
 
     const summary = section.querySelector<HTMLElement>(type.summarySelector);
     const body = section.querySelector<HTMLElement>(type.bodySelector);

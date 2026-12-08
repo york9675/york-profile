@@ -32,6 +32,7 @@ const personSchema = {
     profileLinks.soundcloud
   ]
 };
+const personSchemaJson = JSON.stringify(personSchema).replace(/</g, '\\u003c');
 ---
 
 <meta name="msapplication-TileColor" content="#000000" />
@@ -100,4 +101,4 @@ const personSchema = {
 ))}
 <link rel="alternate" hreflang="x-default" href={`${profile.siteUrl}${getLocaleUrl(defaultLocale)}`} />
 
-<script type="application/ld+json" set:html={JSON.stringify(personSchema)} is:inline />
+<script type="application/ld+json" set:html={personSchemaJson} is:inline />

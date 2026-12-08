@@ -30,6 +30,7 @@ const description = t.meta.description || profile.description;
   <EffectsCanvases />
 
   <div id="app">
+    <a class="skip-link" href="#main-content">{t.skipToContent}</a>
     <ProfileHeader t={t.header} />
     <main class="content grid" id="main-content">
       <AboutSection t={t.about} />
@@ -37,8 +38,9 @@ const description = t.meta.description || profile.description;
       <LinksSection t={t.links} />
       <OrgSection t={t.org} />
     </main>
-    <SiteFooter t={t.footer} />
   </div>
+
+  <SiteFooter t={t.footer} />
 
   <SettingsFab locale={locale} t={t.settings} />
   <RainAudio />

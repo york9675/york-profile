@@ -6,6 +6,7 @@
     "siteName": "York プロフィール",
     "avatarAlt": "York のアバター"
   },
+  "skipToContent": "メインコンテンツへ移動",
   "notFound": {
     "pageTitle": "404 - ページが見つかりません",
     "problem": "指定されたページが見つかりません。",

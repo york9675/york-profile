@@ -28,7 +28,6 @@
     "verify:cli": "pnpm verify:cli:themes && pnpm check && pnpm lint && pnpm build"
   },
   "dependencies": {
-    "@astrojs/preact": "^6.1.6",
     "@astrojs/sitemap": "^3.7.7",
     "@iconify-json/logos": "^1.2.21",
     "@vercel/analytics": "^2.0.1",

@@ -18,7 +18,7 @@ const { t } = Astro.props;
       <i class="fas fa-times" aria-hidden="true"></i>
     </button>
     <div class="np-iv-image-wrapper">
-      <img id="np-iv-art" src="" alt={t.artAlt} decoding="async" />
+      <img id="np-iv-art" alt={t.artAlt} width="600" height="600" decoding="async" />
       <p class="np-art-loading np-viewer-control" id="np-iv-art-loading" data-slow-text={t.fullSizeArtworkSlowLoading} role="status" aria-live="polite" hidden>{t.fullSizeArtworkLoading}</p>
     </div>
     <div class="np-iv-info">
@@ -38,7 +38,7 @@ const { t } = Astro.props;
   </button>
   <div class="np-fs-content">
     <div class="np-fs-art-wrap">
-      <img id="np-fs-art" class="np-fs-art" src="" alt={t.artAlt} decoding="async" />
+      <img id="np-fs-art" class="np-fs-art" alt={t.artAlt} width="600" height="600" decoding="async" />
       <p class="np-art-loading np-viewer-control" id="np-fs-art-loading" data-slow-text={t.fullSizeArtworkSlowLoading} role="status" aria-live="polite" hidden>{t.fullSizeArtworkLoading}</p>
     </div>
     <div class="np-fs-info">

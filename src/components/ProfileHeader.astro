@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import { profile } from '../data/app';
-import ProfileHeaderIsland from './islands/ProfileHeaderIsland';
 import type { UiStrings } from '../i18n/ui';
 
 interface Props {
@@ -11,14 +10,14 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<header class="site-header frame" role="banner">
+<header class="site-header frame">
   <div class="identity">
     <Image
       class="avatar"
       src={profile.avatarOptimizedSource}
       alt={profile.name}
-      width="175"
-      height="175"
+      width={175}
+      height={175}
       decoding="async"
       loading="eager"
       fetchpriority="high"
@@ -38,7 +37,7 @@ const { t } = Astro.props;
     </div>
   </div>
 
-  <div class="meta-lines" aria-label={t.metadataLabel}>
+  <div class="meta-lines" role="group" aria-label={t.metadataLabel}>
     <div class="clock-line">
       <span class="label">{t.locationLabel}</span>
       <span class="mono">{t.location}</span>
@@ -52,4 +51,8 @@ const { t } = Astro.props;
   </div>
 </header>
 
-<ProfileHeaderIsland client:idle />
+<script>
+  import { initClock } from '../scripts/clock';
+
+  initClock();
+</script>
