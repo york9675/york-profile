@@ -16,6 +16,20 @@
   --danger: #ff5555;
   --surface-hover: #111111;
 
+  /* Shared layout and spacing */
+  --content-width: 1220px;
+  --page-gutter: clamp(1rem, 3.5vw, 1.4rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
   /* Typography */
   --mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
   --sans: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -32,7 +46,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   background: var(--bg);
@@ -46,6 +61,7 @@ html, body {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -91,11 +107,6 @@ a {
   transition: color var(--transition);
 }
 
-a:focus {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
 a:hover {
   color: var(--fg-soft);
 }
@@ -104,6 +115,23 @@ a:hover {
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 2000;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-alt);
+  background: var(--bg-alt);
+  color: var(--fg);
+  transform: translateY(calc(-100% - var(--space-3)));
+  transition: transform var(--transition);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
 
 ::selection {

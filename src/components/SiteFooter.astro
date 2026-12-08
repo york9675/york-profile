@@ -1,5 +1,4 @@
 ---
-import SiteFooterIsland from './islands/SiteFooterIsland';
 import type { UiStrings } from '../i18n/ui';
 
 interface Props {
@@ -9,7 +8,7 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<footer class="site-footer" id="site-footer" role="contentinfo">
+<footer class="site-footer" id="site-footer">
   <span class="footer-spotlight" id="footer-spotlight" aria-hidden="true"></span>
   <div class="footer-brand" id="footer-brand">
     <svg
@@ -29,19 +28,19 @@ const { t } = Astro.props;
 
   <div class="foot-grid">
     <div class="footer-meta">
-      <p class="mono small footer-copyright">&copy; <span id="year"></span> York Development</p>
+      <p class="mono small footer-copyright">&copy; <span id="year">{new Date().getFullYear()}</span> York Development</p>
       <p class="small muted">{t.builtWith}</p>
       <div class="footer-badges">
         <a class="footer-badge" href="https://madebyhuman.iamjarl.com" target="_blank" rel="noopener noreferrer">
           <img class="footer-badge-white" src="https://madebyhuman.iamjarl.com/badges/co-created-white.svg" alt="Co-created with AI" width="88" height="31" loading="lazy" decoding="async" />
           <img class="footer-badge-black" src="https://madebyhuman.iamjarl.com/badges/co-created-black.svg" alt="Co-created with AI" width="88" height="31" loading="lazy" decoding="async" />
         </a>
-        <a class="footer-badge">
+        <span class="footer-badge">
           <img class="footer-badge-macos" src="https://cyber.dabamos.de/88x31/macos_mov.gif" alt="Made with Macintosh" width="88" height="31" loading="lazy" decoding="async" />
-        </a>
-        <a class="footer-badge">
+        </span>
+        <span class="footer-badge">
           <img class="footer-badge-best-viewed" src="https://cyber.dabamos.de/88x31/bestvw.gif" alt="Best viewed" width="88" height="31" loading="lazy" decoding="async" />
-        </a>
+        </span>
       </div>
     </div>
     <figure class="footer-quote" id="footer-quote" hidden aria-live="polite">
@@ -69,4 +68,8 @@ const { t } = Astro.props;
   </svg>
 </button>
 
-<SiteFooterIsland client:idle />
+<script>
+  import { initSiteFooter } from '../scripts/site-footer';
+
+  initSiteFooter();
+</script>

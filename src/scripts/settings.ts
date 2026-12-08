@@ -21,8 +21,8 @@ export function initSettings() {
   const languageSelect = $<HTMLSelectElement>('#language-select');
   
   if (!settingsBtn || !settingsPanel) return;
-  if (settingsBtn.dataset.islandReady === 'true') return;
-  settingsBtn.dataset.islandReady = 'true';
+  if (settingsBtn.dataset.initialized === 'true') return;
+  settingsBtn.dataset.initialized = 'true';
 
   let isOpen = false;
   let closeTimerId = 0;
@@ -40,7 +40,7 @@ export function initSettings() {
     window._retryRainAudio?.();
   }
 
-  function close() {
+  function close(restoreFocus = false) {
     if (!isOpen) return;
     isOpen = false;
     settingsPanel.classList.add('is-closing');
@@ -49,6 +49,7 @@ export function initSettings() {
     settingsBtn.classList.remove('is-open');
     settingsBtnIcon?.classList.remove('fa-times');
     settingsBtnIcon?.classList.add('fa-sliders-h');
+    if (restoreFocus) settingsBtn.focus();
     window.clearTimeout(closeTimerId);
     closeTimerId = window.setTimeout(() => {
       settingsPanel.setAttribute('hidden', '');
@@ -96,6 +97,6 @@ export function initSettings() {
   });
 
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && isOpen) close();
+    if (event.key === 'Escape' && isOpen) close(true);
   });
 }

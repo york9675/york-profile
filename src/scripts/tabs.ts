@@ -14,6 +14,7 @@ export function initInterestTabs() {
   const tabs = $$<HTMLButtonElement>(SELECTORS.interestTabs);
   const panels = $$<HTMLElement>(SELECTORS.interestPanels);
   if (!tabs.length || !panels.length) return;
+  const interestBlock = document.querySelector<HTMLElement>('.interest-block');
 
   const activate = (tab: HTMLButtonElement, { focus = true }: { focus?: boolean } = {}) => {
     const targetId = tab.getAttribute('aria-controls');
@@ -46,8 +47,8 @@ export function initInterestTabs() {
   };
 
   tabs.forEach(tab => {
-    if (tab.dataset.islandReady === 'true') return;
-    tab.dataset.islandReady = 'true';
+    if (tab.dataset.initialized === 'true') return;
+    tab.dataset.initialized = 'true';
 
     tab.addEventListener('click', () => activate(tab, { focus: false }));
     
@@ -77,6 +78,7 @@ export function initInterestTabs() {
 
   const activeTab = tabs.find(tab => tab.classList.contains('is-active')) || tabs[0];
   activate(activeTab, { focus: false });
+  interestBlock?.setAttribute('data-tabs-ready', '');
 }
 
 /**

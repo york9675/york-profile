@@ -16,13 +16,17 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
-.btn-plain:hover, .btn-plain:focus {
+.btn-plain:hover {
   background: var(--surface-hover);
   border-color: var(--fg);
-  outline: none;
+}
+
+.btn-plain:focus-visible {
+  background: var(--surface-hover);
+  border-color: var(--fg);
 }
 
 .btn-plain:active {
@@ -35,7 +39,8 @@
   font-size: 0.85rem;
 }
 
-.btn-arrow:hover .arrow, .btn-arrow:focus .arrow {
+.btn-arrow:hover .arrow,
+.btn-arrow:focus-visible .arrow {
   transform: translateX(4px);
 }
 

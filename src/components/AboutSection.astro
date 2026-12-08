@@ -1,5 +1,4 @@
 ---
-import AboutSectionIsland from './islands/AboutSectionIsland';
 import { profileLinks } from '../data/config';
 import logos from '@iconify-json/logos/icons.json';
 import type { UiStrings } from '../i18n/ui';
@@ -81,7 +80,7 @@ const recommendedArtistGroups = [
       </div>
 
       <div class="interest-panels">
-        <div class="interest-panel is-active" role="tabpanel" id="panel-tech" aria-labelledby="interest-tech" data-interest-panel>
+        <div class="interest-panel is-active" role="tabpanel" id="panel-tech" aria-labelledby="interest-tech" tabindex="0" data-interest-panel>
           <p>{t.tech.intro}</p>
           <p>
             {projectParts.map((part) => {
@@ -148,7 +147,7 @@ const recommendedArtistGroups = [
           </details>
         </div>
 
-        <div class="interest-panel" role="tabpanel" id="panel-music" aria-labelledby="interest-music" data-interest-panel hidden>
+        <div class="interest-panel" role="tabpanel" id="panel-music" aria-labelledby="interest-music" tabindex="0" data-interest-panel>
           <p>{t.music.daw}</p>
           <p>{t.music.guitar}</p>
           <p>{t.music.audiophile}</p>
@@ -198,11 +197,11 @@ const recommendedArtistGroups = [
                 {recommendedArtistGroups.map((group) => (
                   <section class="artist-group" aria-labelledby={`artist-group-${group.genre.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
                     <h5 class="artist-group-title" id={`artist-group-${group.genre.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{group.genre}</h5>
-                    <div class="artist-list">
+                    <ul class="artist-list">
                       {group.artists.map((artist) => (
-                        <span>{artist}</span>
+                        <li>{artist}</li>
                       ))}
-                    </div>
+                    </ul>
                   </section>
                 ))}
               </div>
@@ -211,7 +210,7 @@ const recommendedArtistGroups = [
           </details>
         </div>
 
-        <div class="interest-panel" role="tabpanel" id="panel-aviation" aria-labelledby="interest-aviation" data-interest-panel hidden>
+        <div class="interest-panel" role="tabpanel" id="panel-aviation" aria-labelledby="interest-aviation" tabindex="0" data-interest-panel>
           <p>{t.aviation.intro}</p>
           <p>{t.aviation.airbus}</p>
           <p>
@@ -224,12 +223,12 @@ const recommendedArtistGroups = [
           </p>
         </div>
 
-        <div class="interest-panel" role="tabpanel" id="panel-photo" aria-labelledby="interest-photo" data-interest-panel hidden>
+        <div class="interest-panel" role="tabpanel" id="panel-photo" aria-labelledby="interest-photo" tabindex="0" data-interest-panel>
           <p>{t.photo.intro}</p>
           <p>{t.photo.craft}</p>
         </div>
 
-        <div class="interest-panel" role="tabpanel" id="panel-travel" aria-labelledby="interest-travel" data-interest-panel hidden>
+        <div class="interest-panel" role="tabpanel" id="panel-travel" aria-labelledby="interest-travel" tabindex="0" data-interest-panel>
           <p>{t.travel}</p>
         </div>
       </div>
@@ -237,4 +236,11 @@ const recommendedArtistGroups = [
   </div>
 </section>
 
-<AboutSectionIsland client:idle />
+<script>
+  import { initExpandSectionAnimations } from '../scripts/expand-sections';
+  import { initInterestPanelsSync, initInterestTabs } from '../scripts/tabs';
+
+  initInterestTabs();
+  initInterestPanelsSync();
+  initExpandSectionAnimations();
+</script>

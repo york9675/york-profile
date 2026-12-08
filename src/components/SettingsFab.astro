@@ -1,7 +1,6 @@
 ---
 import { appInfo } from '../data/app';
 import { profileLinks } from '../data/config';
-import SettingsFabIsland from './islands/SettingsFabIsland';
 import { getLocaleUrl, localeLabels, locales } from '../i18n/ui';
 import type { Locale, UiStrings } from '../i18n/ui';
 
@@ -14,8 +13,8 @@ const { locale, t } = Astro.props;
 ---
 
 <div class="settings-fab">
-  <div class="settings-panel" id="settings-panel" hidden>
-    <p class="settings-title">{t.title}</p>
+  <div class="settings-panel" id="settings-panel" role="region" aria-labelledby="settings-title" hidden>
+    <p class="settings-title" id="settings-title">{t.title}</p>
     <div class="settings-row">
       <label class="settings-label" for="rain-toggle">
         <i class="fas fa-cloud-rain" aria-hidden="true"></i>
@@ -136,4 +135,10 @@ const { locale, t } = Astro.props;
   </button>
 </div>
 
-<SettingsFabIsland client:idle />
+<script>
+  import { initSettings } from '../scripts/settings';
+  import { initTheme } from '../scripts/theme';
+
+  initTheme();
+  initSettings();
+</script>

@@ -1,5 +1,4 @@
 ---
-import NowPlayingIsland from './islands/NowPlayingIsland';
 import { nowPlayingConfig } from '../data/config';
 import type { UiStrings } from '../i18n/ui';
 
@@ -43,4 +42,8 @@ const { t } = Astro.props;
   </div>
 </section>
 
-<NowPlayingIsland client:idle />
+<script>
+  import { initNowPlaying } from '../scripts/now-playing';
+
+  initNowPlaying();
+</script>

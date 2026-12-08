@@ -8,9 +8,9 @@
 
 .site-footer {
   position: relative;
-  width: 100vw;
+  width: 100%;
   min-height: 100svh;
-  margin: 5rem calc(50% - 50vw) 0;
+  margin: 5rem 0 0;
   padding: clamp(1.5rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem) 0;
   font-size: 0.8rem;
   background: var(--bg-alt);
@@ -89,7 +89,7 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-4);
   width: 100%;
   margin: 0 auto;
   order: -1;
@@ -201,19 +201,14 @@
   color: var(--fg);
 }
 
-.footer-quote-refresh:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
-}
-
 .footer-quote-refresh[aria-busy="true"] {
   opacity: 0.6;
 }
 
 .scroll-top-fab {
   position: fixed;
-  right: 1.6rem;
-  bottom: calc(1.6rem + 38px + 0.6rem);
+  right: calc(1.6rem + env(safe-area-inset-right));
+  bottom: calc(1.6rem + env(safe-area-inset-bottom) + 38px + 0.6rem);
   z-index: 1000;
   width: 38px;
   height: 38px;
@@ -244,11 +239,6 @@
 .scroll-top-fab:focus-visible {
   color: var(--fg);
   border-color: var(--fg);
-}
-
-.scroll-top-fab:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
 }
 
 .scroll-top-fab svg {

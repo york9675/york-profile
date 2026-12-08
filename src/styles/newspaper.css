@@ -151,7 +151,7 @@ html[data-theme="newspaper"] .btn-plain {
 }
 
 html[data-theme="newspaper"] a.line-link:hover,
-html[data-theme="newspaper"] a.line-link:focus,
+html[data-theme="newspaper"] a.line-link:focus-visible,
 html[data-theme="newspaper"] button.line-link:hover,
 html[data-theme="newspaper"] button.line-link:focus-visible {
   background: rgba(0,0,0,0.05) !important;

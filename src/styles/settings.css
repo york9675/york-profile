@@ -4,8 +4,8 @@
 
 .settings-fab {
   position: fixed;
-  bottom: 1.6rem;
-  right: 1.6rem;
+  bottom: calc(1.6rem + env(safe-area-inset-bottom));
+  right: calc(1.6rem + env(safe-area-inset-right));
   z-index: 1001;
   display: flex;
   flex-direction: column;
@@ -16,7 +16,7 @@
 .settings-btn {
   width: 38px;
   height: 38px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--bg-alt);
   border: 1px solid var(--line-alt);
   color: var(--muted);
@@ -30,11 +30,10 @@
 }
 
 .settings-btn:hover,
-.settings-btn:focus {
+.settings-btn:focus-visible {
   background: var(--surface-hover);
   border-color: var(--fg);
   color: var(--fg);
-  outline: none;
 }
 
 .settings-btn.is-open {
@@ -45,9 +44,10 @@
 .settings-panel {
   background: var(--bg-alt);
   border: 1px solid var(--line-alt);
-  border-radius: 8px;
-  padding: 0.9rem 1rem 1rem;
-  min-width: 290px;
+  border-radius: var(--radius-lg);
+  padding: 0.9rem var(--space-4) var(--space-4);
+  max-width: calc(100vw - 2rem);
+  min-width: min(290px, calc(100vw - 2rem));
   box-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
   animation: settingsFadeIn 160ms var(--ease-standard) both;
 }
@@ -193,7 +193,7 @@
 
 :is(#rain-intensity, #snow-intensity)::-webkit-slider-runnable-track {
   height: 5px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #2a2a2a;
   border: 1px solid #3b3b3b;
 }
@@ -211,7 +211,7 @@
 
 :is(#rain-intensity, #snow-intensity)::-moz-range-track {
   height: 5px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #2a2a2a;
   border: 1px solid #3b3b3b;
 }
@@ -291,7 +291,7 @@
 .toggle-btn {
   background: #1a1a1a;
   border: 1px solid var(--line-alt);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   width: 36px;
   height: 20px;
   padding: 0;
@@ -307,7 +307,7 @@
   color: var(--fg-soft);
   border: 1px solid var(--line-alt);
   padding: 6px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   font-size: 0.9rem;
 }
 

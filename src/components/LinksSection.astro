@@ -1,5 +1,4 @@
 ---
-import LinksSectionIsland from './islands/LinksSectionIsland';
 import { profileHandles, profileLinks } from '../data/config';
 import type { UiStrings } from '../i18n/ui';
 
@@ -10,9 +9,9 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<section id="links" class="panel" aria-label={t.label}>
-  <div class="links-viewport" aria-live="polite">
-    <div class="links-view links-view-main" id="links-main-view" data-links-view="main" aria-label={t.listLabel}>
+<section id="links" class="panel" aria-labelledby="links-heading">
+  <div class="links-viewport">
+    <div class="links-view links-view-main" id="links-main-view" data-links-view="main">
       <h3 class="section-title" id="links-heading">{t.heading}</h3>
       <section class="link-group" aria-labelledby="links-code">
         <h4 id="links-code" class="link-group-title">{t.code}</h4>
@@ -99,7 +98,7 @@ const { t } = Astro.props;
     </div>
 
     <section class="links-view links-view-discord" id="discord-before-dm-view" data-links-view="discord" aria-labelledby="discord-before-title" hidden>
-      <h3 class="section-title" id="discord-before-title">{t.discordWarningHeading}</h3>
+      <h3 class="section-title" id="discord-before-title" tabindex="-1">{t.discordWarningHeading}</h3>
       <p class="discord-before-text">{t.discordWarning1}</p>
       <p class="discord-before-text">{t.discordWarning2}</p>
       <p class="discord-before-text">{t.discordWarning3}</p>
@@ -114,4 +113,8 @@ const { t } = Astro.props;
   </div>
 </section>
 
-<LinksSectionIsland client:idle />
+<script>
+  import { initDiscordLinksPanelView } from '../scripts/links-panel';
+
+  initDiscordLinksPanelView();
+</script>
