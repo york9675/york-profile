@@ -113,7 +113,7 @@ export function initInterestPanelsSync() {
   }
 
   function sync() {
-    if (rafId) return;
+    if (rafId !== null) return;
     rafId = window.requestAnimationFrame(() => {
       rafId = null;
       syncNow();

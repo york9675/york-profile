@@ -7,25 +7,26 @@ import { SELECTORS } from './constants';
 
 let clockTimerId: number | null = null;
 let isClockInitialized = false;
+const timeFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Taipei',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23'
+});
+const dateFormatter = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Taipei',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit'
+});
 
 /**
  * Update clock display with current time
  */
 function updateClocks() {
   const now = new Date();
-  const timeZone = 'Asia/Taipei';
-  const local = new Intl.DateTimeFormat('en-GB', {
-    timeZone,
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23'
-  }).format(now);
-  const date = new Intl.DateTimeFormat('en-CA', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-  }).format(now);
+  const local = timeFormatter.format(now);
+  const date = dateFormatter.format(now);
   const localEl = $(SELECTORS.localTime);
   const dateEl = $(SELECTORS.localDate);
   if (localEl) localEl.textContent = local;

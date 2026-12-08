@@ -68,13 +68,13 @@ function getRuntimeText() {
   try {
     const parsed = sourceEl?.textContent ? JSON.parse(sourceEl.textContent) : {};
     runtimeText = { ...defaultRuntimeText, ...parsed };
-  } catch (_e) {  // eslint-disable-line @typescript-eslint/no-unused-vars
+  } catch {
     runtimeText = defaultRuntimeText;
   }
   return runtimeText;
 }
 
-function formatTemplate(template: string, values: Record<string, string | number>) {
+function formatTemplate(template: string, values: Readonly<Record<string, string | number>>) {
   return Object.entries(values).reduce(
     (result, [key, value]) => result.replaceAll(`{${key}}`, String(value)),
     template
@@ -247,7 +247,6 @@ type ListenBrainzListen = {
     additional_info?: {
       cover_art?: string;
       artist_mbids?: string[];
-      artist_names?: string[];
       recording_mbid?: string;
       release_mbid?: string;
       release_group_mbid?: string;
@@ -664,7 +663,7 @@ async function fetchListenBrainzListen(options: { manual?: boolean; retryCount?:
       if (!listensResponse.ok) throw new Error('ListenBrainz listens request failed');
       const listensData = await listensResponse.json() as ListenBrainzResponse;
       if (!Array.isArray(listensData.payload?.listens)) throw new Error('ListenBrainz response has no listen list');
-      track = listensData.payload?.listens?.[0];
+      track = listensData.payload.listens[0];
       isPlaying = false;
       if (listensData.payload.listens.length === 0) {
         setNoListeningHistory();

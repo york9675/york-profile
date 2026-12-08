@@ -18,10 +18,12 @@ const { t } = Astro.props;
       alt={profile.name}
       width={175}
       height={175}
+      widths={[175, 240, 320, 460]}
+      sizes="(max-width: 404px) calc(100vw - 5.25rem), (max-width: 640px) 320px, 175px"
+      quality={95}
       decoding="async"
       loading="eager"
       fetchpriority="high"
-      densities={[1, 2, 3]}
     />
     <div class="name-block">
       <h1 class="primary-name">{profile.name}</h1>
