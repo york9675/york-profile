@@ -9,14 +9,11 @@
   "skipToContent": "Skip to main content",
   "notFound": {
     "pageTitle": "404 - Page Not Found",
-    "problem": "There is a problem with your page and the specified page cannot be found.",
-    "redirect": "We're just collecting some error info, and we'll redirect you to our home page.",
+    "message": "There is a problem with your page and the specified page cannot be found. We're just collecting some error info, and we'll redirect you to our home page.",
     "complete": "complete",
     "qrCodeAlt": "Support information QR code",
     "contact": "For more information about this issue and possible fixes, visit",
-    "supportInfo": "If you call a support person, give them this info:",
-    "stopCode": "Stop code: PAGE_NOT_FOUND",
-    "requestedPath": "Requested path:"
+    "supportDetails": "If you call a support person, give them this info:\nStop code: PAGE_NOT_FOUND\nRequested path: "
   },
   "header": {
     "bioLabel": "Bio",
@@ -40,9 +37,8 @@
       "photo": "Photography",
       "travel": "Travel"
     },
-    "travel": "Big fan of Sweden and Japan—with Japan being my absolute favorite.",
     "tech": {
-      "intro": "I’m a hobby developer passionate about building apps and contributing to open-source projects.",
+      "description": "I’m a hobby developer passionate about building apps and contributing to open-source projects.\n\nIf you want to see what I’ve built, browse my {github} or take a look at {yorkDevelopment}.",
       "experience": {
         "heading": "Development Experience",
         "discordBot": [
@@ -73,6 +69,10 @@
           "Hackintosh",
           "Built macOS on an AMD laptop with GPU acceleration, creating my own EFI after reading extensive documentation and forum discussions instead of using a prebuilt one."
         ],
+        "homeServer": [
+          "Home Server",
+          "I self-host a server on a laptop and use it as my main server and NAS."
+        ],
         "raspberryPi": [
           "Raspberry Pi 5 (8GB)",
           "Deployed and managed as a server."
@@ -82,13 +82,10 @@
           "Arduino, ESP32, 3D printing, laser engraving, and more."
         ],
         "more": "And more..."
-      },
-      "projectsTemplate": "If you want to see what I’ve built, browse my {github} or take a look at {yorkDevelopment}."
+      }
     },
     "music": {
-      "daw": "In my free time, I sometimes open up my DAW. These days I mainly use Logic Pro, but FL Studio was the first one I used. Whether I’m writing something new, learning a technique, or just experimenting, I just want to keep improving.",
-      "guitar": "I recently picked up an electric guitar and have just started learning it.",
-      "audiophile": "I also like researching audiophile things.",
+      "description": "In my free time, I sometimes open up my DAW. These days I mainly use Logic Pro, but FL Studio was the first one I used. Whether I’m writing something new, learning a technique, or just experimenting, I just want to keep improving.\n\nI recently picked up an electric guitar and have just started learning it.\n\nI also like researching audiophile things.",
       "setup": {
         "heading": "Audio Setup",
         "items": [
@@ -154,16 +151,16 @@
       }
     },
     "aviation": {
-      "intro": "I'm especially interested in civil aviation and the piloting side of it. I enjoy learning how airliners are operated, how crews manage complex flights, and the decisions behind safe, smooth operations.",
-      "airbus": "I'm also an Airbus fanboy—from the fly-by-wire philosophy to the cockpit design, I love everything about it.",
-      "simTemplate": "Flight simulator used: X-Plane 11 w/ ToLiss Airbus, you can check out my {volanta} for more details on my virtual flying activity.",
+      "description": "I'm especially interested in civil aviation and the piloting side of it. I enjoy learning how airliners are operated, how crews manage complex flights, and the decisions behind safe, smooth operations.\n\nI'm also an Airbus fanboy—from the fly-by-wire philosophy to the cockpit design, I love everything about it.\n\nFlight simulator used: X-Plane 11 w/ ToLiss Airbus, you can check out my {volanta} for more details on my virtual flying activity.",
       "links": {
         "volanta": "Volanta Profile"
       }
     },
     "photo": {
-      "intro": "Photography is a newer hobby for me. I'm a beginner and currently shoot with a Canon EOS R50.",
-      "craft": "I enjoy learning the basics, practicing composition, and capturing small moments as I explore more of the craft."
+      "description": "Photography is a newer hobby for me. I'm a beginner and currently shoot with a Canon EOS R50.\n\nI enjoy learning the basics, practicing composition, and capturing small moments as I explore more of the craft."
+    },
+    "travel": {
+      "description": "Big fan of 🇸🇪Sweden and 🇯🇵Japan—with Japan being my absolute favorite."
     }
   },
   "nowPlaying": {
@@ -192,10 +189,7 @@
     "support": "Support",
     "coffeeSubtext": "Help me do more amazing things!",
     "discordWarningHeading": "⚠️ Before you DM",
-    "discordWarning1": "Before sending me a Discord DM, please start by saying what you want to ask.",
-    "discordWarning2": "Please do not send just a friend request. I only accept requests from people I know.",
-    "discordWarning3": "If I do not know your purpose for DMing or who you are, your friend request and DM may be ignored.",
-    "alsoRead": "Also read:",
+    "discordWarning": "Before sending me a Discord DM, please start by saying what you want to ask.\n\nPlease do not send just a friend request. I only accept requests from people I know.\n\nIf I do not know your purpose for DMing or who you are, your friend request and DM may be ignored.\n\nAlso read: {nohello}",
     "back": "Back to Links",
     "openDiscord": "Open Discord Profile"
   },

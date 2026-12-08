@@ -8,8 +8,8 @@ interface Props {
 }
 
 const { t } = Astro.props;
-const projectParts = t.tech.projectsTemplate.split(/\{(github|yorkDevelopment)\}/g);
-const aviationParts = t.aviation.simTemplate.split(/\{(volanta)\}/g);
+const techDescriptionParts = t.tech.description.split(/\{(github|yorkDevelopment)\}/g);
+const aviationDescriptionParts = t.aviation.description.split(/\{(volanta)\}/g);
 const techIcons = logos.icons as Record<string, { body: string; width?: number; height?: number }>;
 const techIconSizes: Record<string, [number, number]> = {
   aws: [256, 153],
@@ -81,9 +81,8 @@ const recommendedArtistGroups = [
 
       <div class="interest-panels">
         <div class="interest-panel is-active" role="tabpanel" id="panel-tech" aria-labelledby="interest-tech" tabindex="0" data-interest-panel>
-          <p>{t.tech.intro}</p>
-          <p>
-            {projectParts.map((part) => {
+          <p class="multiline-copy">
+            {techDescriptionParts.map((part) => {
               if (part === 'github') {
                 return <a href={profileLinks.github} target="_blank" rel="noopener noreferrer">GitHub</a>;
               }
@@ -139,6 +138,7 @@ const recommendedArtistGroups = [
             <div class="expand-body">
               <dl class="expand-list">
                 <div class="expand-item"><dt>{t.tech.hardware.hackintosh[0]}</dt><dd>{t.tech.hardware.hackintosh[1]}</dd></div>
+                <div class="expand-item"><dt>{t.tech.hardware.homeServer[0]}</dt><dd>{t.tech.hardware.homeServer[1]}</dd></div>
                 <div class="expand-item"><dt>{t.tech.hardware.raspberryPi[0]}</dt><dd>{t.tech.hardware.raspberryPi[1]}</dd></div>
                 <div class="expand-item"><dt>{t.tech.hardware.maker[0]}</dt><dd>{t.tech.hardware.maker[1]}</dd></div>
                 <div class="expand-item"><dt>{t.tech.hardware.more}</dt></div>
@@ -148,9 +148,7 @@ const recommendedArtistGroups = [
         </div>
 
         <div class="interest-panel" role="tabpanel" id="panel-music" aria-labelledby="interest-music" tabindex="0" data-interest-panel>
-          <p>{t.music.daw}</p>
-          <p>{t.music.guitar}</p>
-          <p>{t.music.audiophile}</p>
+          <p class="multiline-copy">{t.music.description}</p>
 
           <details class="expand-section">
             <summary class="expand-summary">{t.music.setup.heading}</summary>
@@ -211,10 +209,8 @@ const recommendedArtistGroups = [
         </div>
 
         <div class="interest-panel" role="tabpanel" id="panel-aviation" aria-labelledby="interest-aviation" tabindex="0" data-interest-panel>
-          <p>{t.aviation.intro}</p>
-          <p>{t.aviation.airbus}</p>
-          <p>
-            {aviationParts.map((part) => {
+          <p class="multiline-copy">
+            {aviationDescriptionParts.map((part) => {
               if (part === 'volanta') {
                 return <a href={profileLinks.volanta} target="_blank" rel="noopener noreferrer">{t.aviation.links.volanta}</a>;
               }
@@ -224,12 +220,11 @@ const recommendedArtistGroups = [
         </div>
 
         <div class="interest-panel" role="tabpanel" id="panel-photo" aria-labelledby="interest-photo" tabindex="0" data-interest-panel>
-          <p>{t.photo.intro}</p>
-          <p>{t.photo.craft}</p>
+          <p class="multiline-copy">{t.photo.description}</p>
         </div>
 
         <div class="interest-panel" role="tabpanel" id="panel-travel" aria-labelledby="interest-travel" tabindex="0" data-interest-panel>
-          <p>{t.travel}</p>
+          <p>{t.travel.description}</p>
         </div>
       </div>
     </div>

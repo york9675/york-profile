@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { t } = Astro.props;
+const discordWarningParts = t.discordWarning.split(/\{(nohello)\}/g);
 ---
 
 <section id="links" class="panel" aria-labelledby="links-heading">
@@ -99,10 +100,11 @@ const { t } = Astro.props;
 
     <section class="links-view links-view-discord" id="discord-before-dm-view" data-links-view="discord" aria-labelledby="discord-before-title" hidden>
       <h3 class="section-title" id="discord-before-title" tabindex="-1">{t.discordWarningHeading}</h3>
-      <p class="discord-before-text">{t.discordWarning1}</p>
-      <p class="discord-before-text">{t.discordWarning2}</p>
-      <p class="discord-before-text">{t.discordWarning3}</p>
-      <p class="discord-before-text">{t.alsoRead} <a href="https://nohello.net/" target="_blank" rel="noopener noreferrer">https://nohello.net/</a></p>
+      <p class="discord-before-text multiline-copy">
+        {discordWarningParts.map((part) => part === 'nohello'
+          ? <a href="https://nohello.net/" target="_blank" rel="noopener noreferrer">https://nohello.net/</a>
+          : part)}
+      </p>
       <div class="discord-before-actions">
         <button type="button" class="btn-plain" id="discord-back-btn" data-discord-back><i class="fas fa-arrow-left" aria-hidden="true"></i> {t.back}</button>
         <a href={profileLinks.discordProfile} target="_blank" rel="noopener noreferrer" class="btn-plain btn-arrow" id="discord-profile-btn" data-discord-profile>

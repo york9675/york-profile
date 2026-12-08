@@ -9,14 +9,11 @@
   "skipToContent": "跳至主要內容",
   "notFound": {
     "pageTitle": "404 - 找不到頁面",
-    "problem": "找不到你指定的頁面。",
-    "redirect": "我們剛剛正在收集某些錯誤資訊，接著會將你重新導向首頁。",
+    "message": "找不到你指定的頁面。我們正在收集錯誤資訊，接著會將你重新導向首頁。",
     "complete": "完成",
     "qrCodeAlt": "支援資訊 QR Code",
     "contact": "如需此問題與可能修正的詳細資訊，請瀏覽",
-    "supportInfo": "聯絡支援人員時，請提供此資訊: ",
-    "stopCode": "停止代碼: PAGE_NOT_FOUND",
-    "requestedPath": "請求的路徑:"
+    "supportDetails": "聯絡支援人員時，請提供此資訊：\n停止代碼：PAGE_NOT_FOUND\n請求的路徑："
   },
   "header": {
     "bioLabel": "簡介",
@@ -40,9 +37,8 @@
       "photo": "攝影",
       "travel": "旅行"
     },
-    "travel": "我非常喜歡瑞典和日本，尤其最喜歡日本。",
     "tech": {
-      "intro": "我是個業餘開發者，喜歡製作應用程式，也會參與開源專案。",
+      "description": "我是個業餘開發者，喜歡製作應用程式，也會參與開源專案。\n\n如果你想看看我做過什麼，可以逛逛我的 {github}，或看看 {yorkDevelopment}。",
       "experience": {
         "heading": "開發經驗",
         "discordBot": [
@@ -73,6 +69,10 @@
           "Hackintosh",
           "我在 AMD 筆電上打造了支援 GPU 加速的 macOS，讀了大量文件與論壇文章後自行製作 EFI，並非使用預先製作的 EFI。"
         ],
+        "homeServer": [
+          "家用伺服器",
+          "我用一台筆電自架伺服器，作為主要伺服器與 NAS 使用。"
+        ],
         "raspberryPi": [
           "Raspberry Pi 5 (8GB)",
           "作為伺服器部署與管理。"
@@ -82,13 +82,10 @@
           "Arduino、ESP32、3D 列印、雷射雕刻等。"
         ],
         "more": "還有更多..."
-      },
-      "projectsTemplate": "如果你想看看我做過什麼，可以逛逛我的 {github}，或看看 {yorkDevelopment}。"
+      }
     },
     "music": {
-      "daw": "空閒時我有時會打開 DAW。最近主要使用 Logic Pro，不過 FL Studio 是我最先接觸的軟體。不管是在寫新歌、學技巧，還是單純實驗，我都想持續進步。",
-      "guitar": "我最近開始接觸電吉他，還在剛起步的階段。",
-      "audiophile": "我也喜歡研究發燒/音訊設備相關的東西。",
+      "description": "空閒時我有時會打開 DAW。最近主要使用 Logic Pro，不過 FL Studio 是我最先接觸的軟體。不管是在寫新歌、學技巧，還是單純實驗，我都想持續進步。\n\n我最近開始接觸電吉他，還在剛起步的階段。\n\n我也喜歡研究發燒/音訊設備相關的東西。",
       "setup": {
         "heading": "音訊設備",
         "items": [
@@ -154,16 +151,16 @@
       }
     },
     "aviation": {
-      "intro": "我特別對民航與飛行操作感興趣，喜歡了解客機如何運作、機組員如何管理複雜航班，以及安全順暢飛行背後的決策。",
-      "airbus": "我也是 Airbus 愛好者，從 fly-by-wire 的理念到駕駛艙設計，我都很喜歡。",
-      "simTemplate": "使用的飛行模擬器：X-Plane 11 搭配 ToLiss Airbus。你也可以查看我的 {volanta}，了解更多我的虛擬飛行活動。",
+      "description": "我特別對民航與飛行操作感興趣，喜歡了解客機如何運作、機組員如何管理複雜航班，以及安全順暢飛行背後的決策。\n\n我也是 Airbus 愛好者，從 fly-by-wire 的理念到駕駛艙設計，我都很喜歡。\n\n使用的飛行模擬器：X-Plane 11 搭配 ToLiss Airbus。你也可以查看我的 {volanta}，了解更多我的虛擬飛行活動。",
       "links": {
         "volanta": "Volanta 個人頁面"
       }
     },
     "photo": {
-      "intro": "攝影是我比較新的興趣。我還是初學者，目前使用 Canon EOS R50 拍攝。",
-      "craft": "我喜歡學習基礎、練習構圖，也在探索中捕捉一些小瞬間。"
+      "description": "攝影是我比較新的興趣。我還是初學者，目前使用 Canon EOS R50 拍攝。\n\n我喜歡學習基礎、練習構圖，也在探索中捕捉一些小瞬間。"
+    },
+    "travel": {
+      "description": "我很喜歡🇸🇪瑞典和🇯🇵日本，其中最喜歡的是日本。"
     }
   },
   "nowPlaying": {
@@ -192,10 +189,7 @@
     "support": "支持",
     "coffeeSubtext": "幫助我做更多有趣的事！",
     "discordWarningHeading": "⚠️ 私訊我之前",
-    "discordWarning1": "在 Discord 私訊我之前，請先說明你想問什麼。",
-    "discordWarning2": "請不要只傳送好友邀請。我只會接受認識的人的邀請。",
-    "discordWarning3": "如果我不知道你私訊的目的或你是誰，你的好友邀請與私訊可能會被忽略。",
-    "alsoRead": "也請閱讀: ",
+    "discordWarning": "在 Discord 私訊我之前，請先說明你想問什麼。\n\n請不要只傳送好友邀請。我只會接受認識的人的邀請。\n\n如果我不知道你私訊的目的或你是誰，你的好友邀請與私訊可能會被忽略。\n\n也請閱讀：{nohello}",
     "back": "返回連結",
     "openDiscord": "開啟 Discord 個人頁面"
   },

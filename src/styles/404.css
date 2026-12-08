@@ -69,6 +69,10 @@ h1 {
   line-height: 1.38;
 }
 
+.info.multiline-copy {
+  white-space: pre-line;
+}
+
 .info a {
   color: inherit;
   text-decoration: underline;
