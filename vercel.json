@@ -1,11 +1,21 @@
 {
+  "rewrites": [
+    {
+      "source": "/listenbrainz-api/1/user/York/playing-now",
+      "destination": "https://api.listenbrainz.org/1/user/York/playing-now"
+    },
+    {
+      "source": "/listenbrainz-api/1/user/York/listens",
+      "destination": "https://api.listenbrainz.org/1/user/York/listens"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; connect-src 'self' https://api.listenbrainz.org https://dummyjson.com ws://localhost:* ws://127.0.0.1:* http://localhost:* http://127.0.0.1:*; media-src 'self'; frame-src 'self';"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; connect-src 'self' https://dummyjson.com ws://localhost:* ws://127.0.0.1:* http://localhost:* http://127.0.0.1:*; media-src 'self'; frame-src 'self';"
         },
         {
           "key": "Referrer-Policy",

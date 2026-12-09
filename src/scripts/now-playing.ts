@@ -6,7 +6,7 @@ import { $ } from './utils';
 import { nowPlayingConfig } from '../data/config';
 import { NOW_PLAYING_REFRESH_INTERVAL, NOW_PLAYING_SCROLL_PAUSE_DURATION } from './constants';
 
-const LISTENBRAINZ_API = 'https://api.listenbrainz.org/1';
+const LISTENBRAINZ_API = '/listenbrainz-api/1';
 const NP_INTERVAL = NOW_PLAYING_REFRESH_INTERVAL;
 const SCROLL_PAUSE_DURATION = NOW_PLAYING_SCROLL_PAUSE_DURATION;
 

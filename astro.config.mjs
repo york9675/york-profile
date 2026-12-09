@@ -22,5 +22,16 @@ export default defineConfig({
     host: true,
     port: 3000
   },
+  vite: {
+    server: {
+      proxy: {
+        '/listenbrainz-api': {
+          target: 'https://api.listenbrainz.org',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/listenbrainz-api/, '')
+        }
+      }
+    }
+  },
   integrations: [sitemap()]
 });
