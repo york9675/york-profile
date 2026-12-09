@@ -11,7 +11,6 @@ const NP_INTERVAL = NOW_PLAYING_REFRESH_INTERVAL;
 const SCROLL_PAUSE_DURATION = NOW_PLAYING_SCROLL_PAUSE_DURATION;
 
 let npCountdown = NP_INTERVAL;
-let npHasResolvedOnce = false;
 let currentState: NowPlayingState | null = null;
 let npCountdownTimerId: ReturnType<typeof setInterval> | undefined;
 let npFullscreenIdleTimerId: ReturnType<typeof setTimeout> | undefined;
@@ -19,7 +18,6 @@ let activeListenController: AbortController | undefined;
 let listenRetryTimerId: ReturnType<typeof setTimeout> | undefined;
 let resizeTimerId: ReturnType<typeof setTimeout> | undefined;
 let isNowPlayingInitialized = false;
-let isNowPlayingVisible = false;
 let activeModalCount = 0;
 let savedBodyOverflow = '';
 let savedBodyPaddingRight = '';
@@ -650,13 +648,12 @@ function renderTrack(state: Extract<NowPlayingState, { kind: 'track' }>) {
   }
 
   currentState = state;
-  npHasResolvedOnce = true;
   setNowPlayingLoading(false);
 }
 
 async function fetchListenBrainzListen(options: { manual?: boolean; retryCount?: number } = {}) {
   const { manual = false, retryCount = 0 } = options;
-  if (!isNowPlayingVisible || document.hidden) return;
+  if (document.hidden) return;
   if (manual) cancelListenRequest();
   else if (activeListenController) return;
 
@@ -669,7 +666,7 @@ async function fetchListenBrainzListen(options: { manual?: boolean; retryCount?:
   activeListenController = controller;
   const text = getRuntimeText();
   npCountdown = NP_INTERVAL;
-  setNowPlayingLoading(!npHasResolvedOnce);
+  setNowPlayingLoading(!currentState);
 
   try {
     const username = encodeURIComponent(nowPlayingConfig.username);
@@ -688,12 +685,11 @@ async function fetchListenBrainzListen(options: { manual?: boolean; retryCount?:
       isPlaying = false;
       if (listensData.payload.listens.length === 0) {
         setNoListeningHistory();
-        npHasResolvedOnce = true;
         setNowPlayingLoading(false);
         return;
       }
     }
-    if (controller.signal.aborted || !isNowPlayingVisible || document.hidden) return;
+    if (controller.signal.aborted || document.hidden) return;
     if (!track.track_metadata) throw new Error('Listen has no track metadata');
 
     const metadata = track.track_metadata;
@@ -744,7 +740,6 @@ async function fetchListenBrainzListen(options: { manual?: boolean; retryCount?:
       }, retryCount === 0 ? 5000 : 15000);
     } else {
       setNowPlayingError();
-      npHasResolvedOnce = true;
       setNowPlayingLoading(false);
     }
   } finally {
@@ -776,8 +771,7 @@ function stopCountdown() {
  * Start countdown timer
  */
 function startCountdown() {
-  stopCountdown();
-  if (!isNowPlayingVisible || document.hidden) return;
+  if (npCountdownTimerId || document.hidden) return;
   npCountdownTimerId = setInterval(() => {
     npCountdown--;
     if (npCountdown <= 0) {
@@ -1198,8 +1192,9 @@ export function initNowPlaying() {
     }
   });
 
-  // Start requests only when the widget is near the viewport.
+  // Start polling when the widget first nears the viewport; keep it running while the tab is active.
   const nowPlayingSection = document.getElementById('now-playing');
+  let hasStartedPolling = false;
   let visibilityObserver: IntersectionObserver | undefined;
   const handleResize = () => {
     if (resizeTimerId) clearTimeout(resizeTimerId);
@@ -1210,18 +1205,15 @@ export function initNowPlaying() {
   };
   if ('IntersectionObserver' in window && nowPlayingSection) {
     visibilityObserver = new IntersectionObserver(([entry]) => {
-      isNowPlayingVisible = entry.isIntersecting;
-      if (isNowPlayingVisible && !document.hidden) {
-        if (!npHasResolvedOnce) fetchListenBrainzListen();
+      if (entry.isIntersecting && !document.hidden) {
+        hasStartedPolling = true;
+        if (!currentState) fetchListenBrainzListen();
         startCountdown();
-      } else {
-        stopCountdown();
-        cancelListenRequest();
       }
     }, { rootMargin: '100px' });
     visibilityObserver.observe(nowPlayingSection);
   } else {
-    isNowPlayingVisible = true;
+    hasStartedPolling = true;
     fetchListenBrainzListen();
     startCountdown();
   }
@@ -1236,9 +1228,9 @@ export function initNowPlaying() {
       return;
     }
     updateRefreshTooltip();
-    if (isNowPlayingVisible) {
+    if (hasStartedPolling) {
       startCountdown();
-      if (!npHasResolvedOnce) fetchListenBrainzListen();
+      if (!currentState) fetchListenBrainzListen();
     }
   });
 
