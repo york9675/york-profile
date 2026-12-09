@@ -1212,7 +1212,7 @@ export function initNowPlaying() {
     visibilityObserver = new IntersectionObserver(([entry]) => {
       isNowPlayingVisible = entry.isIntersecting;
       if (isNowPlayingVisible && !document.hidden) {
-        fetchListenBrainzListen();
+        if (!npHasResolvedOnce) fetchListenBrainzListen();
         startCountdown();
       } else {
         stopCountdown();
@@ -1238,7 +1238,7 @@ export function initNowPlaying() {
     updateRefreshTooltip();
     if (isNowPlayingVisible) {
       startCountdown();
-      fetchListenBrainzListen();
+      if (!npHasResolvedOnce) fetchListenBrainzListen();
     }
   });
 
