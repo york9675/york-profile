@@ -7,11 +7,32 @@
       "source": "astrolicious/agent-skills",
       "sourceType": "github"
     },
+    "clean-code": {
+      "commit": "49b1354be3ec9d0158c99b1c1c9bc1f833133640",
+      "computedHash": "9995da503eedf0dca762f1ea1f4f5cb812a05e95d6a524f6a57ac8c2fd853eae",
+      "skillPath": "skills/clean-code/SKILL.md",
+      "source": "btseee/clean-code-skills",
+      "sourceType": "github"
+    },
+    "css-expert": {
+      "commit": "acf2587e46be174c10200489c9a2d23a39a98aeb",
+      "computedHash": "f0a7c2081dd0b8c09516eb480b2fbfe3478bb5e5df94760c0935af89f0dea993",
+      "skillPath": "crates/openfang-skills/bundled/css-expert/SKILL.md",
+      "source": "rightnow-ai/openfang",
+      "sourceType": "github"
+    },
     "frontend-design": {
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
       "skillPath": "skills/frontend-design/SKILL.md",
       "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "446a8aa66ce04ca9cfc5290c8b6352507cb57942",
+      "computedHash": "aa961604eb0ff06cbb77a93957b8cdf3d250a9effcd76ef034f8504ef668a340",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
       "sourceType": "github"
     },
     "shadcn": {
