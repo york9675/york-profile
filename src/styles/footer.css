@@ -75,11 +75,11 @@
   mix-blend-mode: screen;
   transition: opacity 2s ease;
   pointer-events: none;
-  will-change: transform;
 }
 
 .site-footer.is-spotlight-active .footer-spotlight {
   opacity: 0.34;
+  will-change: transform;
 }
 
 .foot-grid {

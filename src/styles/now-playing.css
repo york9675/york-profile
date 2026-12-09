@@ -229,7 +229,13 @@
   position: relative;
 }
 
-.np-widget.is-loading .np-status,
+.np-status-text {
+  color: inherit;
+  min-width: 0;
+  transition: color var(--transition);
+}
+
+.np-widget.is-loading .np-status-text,
 .np-widget.is-loading .np-title a,
 .np-widget.is-loading .np-artist a,
 .np-widget.is-loading .np-album a {
@@ -250,6 +256,7 @@
   border-radius: 50%;
   background: #1db954;
   display: inline-block;
+  flex-shrink: 0;
   animation: npPulse 1.6s ease-in-out infinite;
 }
 
@@ -259,6 +266,7 @@
   border-radius: 50%;
   background: #ff5555;
   display: inline-block;
+  flex-shrink: 0;
   animation: npPulse 1.6s ease-in-out infinite;
 }
 
@@ -952,6 +960,7 @@ html[data-theme="light"] .np-fs-info {
   border-radius: 50%;
   background: #1db954;
   display: inline-block;
+  flex-shrink: 0;
   animation: npPulse 1.6s ease-in-out infinite;
   box-shadow: 0 0 12px rgba(29, 185, 84, 0.9);
 }
@@ -962,6 +971,7 @@ html[data-theme="light"] .np-fs-info {
   border-radius: 50%;
   background: #ff5555;
   display: inline-block;
+  flex-shrink: 0;
   animation: npPulse 1.6s ease-in-out infinite;
   box-shadow: 0 0 12px rgba(255, 85, 85, 0.9);
 }
@@ -1075,7 +1085,11 @@ html.np-now-playing-fullscreen .settings-fab {
   animation: npIvFadeOut 0.3s ease forwards;
 }
 
-.np-fullscreen-viewer.is-loading .np-fs-status,
+.np-fullscreen-viewer.is-loading .np-fs-status {
+  position: relative;
+}
+
+.np-fullscreen-viewer.is-loading .np-fs-status .np-status-text,
 .np-fullscreen-viewer.is-loading .np-fs-track,
 .np-fullscreen-viewer.is-loading .np-fs-artist,
 .np-fullscreen-viewer.is-loading .np-fs-album {

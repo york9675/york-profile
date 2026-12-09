@@ -11,6 +11,13 @@ const { t } = Astro.props;
 const techDescriptionParts = t.tech.description.split(/\{(github|yorkDevelopment)\}/g);
 const aviationDescriptionParts = t.aviation.description.split(/\{(volanta)\}/g);
 const techIcons = logos.icons as Record<string, { body: string; width?: number; height?: number }>;
+function prefixSvgIds(svg: string, prefix: string) {
+  const ids = Array.from(svg.matchAll(/\bid="([^"]+)"/g), ([, id]) => id);
+  return ids.reduce((markup, id) => markup
+    .replaceAll(`id="${id}"`, `id="${prefix}-${id}"`)
+    .replaceAll(`url(#${id})`, `url(#${prefix}-${id})`)
+    .replaceAll(`href="#${id}"`, `href="#${prefix}-${id}"`), svg);
+}
 const techIconSizes: Record<string, [number, number]> = {
   aws: [256, 153],
   'cloudflare-icon': [256, 117]
@@ -99,8 +106,8 @@ const recommendedArtistGroups = [
                 <div class="expand-item"><dt><a href="https://discord.com/discovery/applications/991898054376566875" target="_blank" rel="noopener noreferrer">{t.tech.experience.discordBot[0]}</a></dt><dd>{t.tech.experience.discordBot[1]}</dd></div>
                 <div class="expand-item"><dt>{t.tech.experience.ios[0]}</dt><dd>{t.tech.experience.ios[1]}</dd></div>
                 <div class="expand-item"><dt>{t.tech.experience.oss[0]}</dt><dd>{t.tech.experience.oss[1]}</dd></div>
-                <div class="expand-item"><dt>{t.tech.experience.more}</dt></div>
               </dl>
+              <p class="expand-list-note">{t.tech.experience.more}</p>
             </div>
           </details>
 
@@ -108,11 +115,11 @@ const recommendedArtistGroups = [
             <summary class="expand-summary">{t.tech.stack.heading}</summary>
             <div class="expand-body">
               <dl class="expand-list">
-                {techStackGroups.map(({ label, items }) => (
+                {techStackGroups.map(({ label, items }, groupIndex) => (
                   <div class="expand-item">
                     <dt>{label}</dt>
                     <dd class="stack-techs">
-                      {items.map(([name, iconName], index) => {
+                      {items.map(([name, iconName], itemIndex) => {
                         const icon = techIcons[iconName];
                         const [width, height] = techIconSizes[iconName] ?? [
                           icon.width ?? icon.height ?? 256,
@@ -121,8 +128,8 @@ const recommendedArtistGroups = [
 
                         return (
                           <span class="stack-tech">
-                            <svg class="stack-tech-icon" data-icon={iconName} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false" set:html={icon.body} />
-                            <span>{name}</span>{index < items.length - 1 ? ',' : ''}
+                            <svg class="stack-tech-icon" data-icon={iconName} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" set:html={prefixSvgIds(icon.body, `stack-${groupIndex}-${itemIndex}`)} />
+                            <span>{name}</span>{itemIndex < items.length - 1 ? ',' : ''}
                           </span>
                         );
                       })}
@@ -141,8 +148,8 @@ const recommendedArtistGroups = [
                 <div class="expand-item"><dt>{t.tech.hardware.homeServer[0]}</dt><dd>{t.tech.hardware.homeServer[1]}</dd></div>
                 <div class="expand-item"><dt>{t.tech.hardware.raspberryPi[0]}</dt><dd>{t.tech.hardware.raspberryPi[1]}</dd></div>
                 <div class="expand-item"><dt>{t.tech.hardware.maker[0]}</dt><dd>{t.tech.hardware.maker[1]}</dd></div>
-                <div class="expand-item"><dt>{t.tech.hardware.more}</dt></div>
               </dl>
+              <p class="expand-list-note">{t.tech.hardware.more}</p>
             </div>
           </details>
         </div>

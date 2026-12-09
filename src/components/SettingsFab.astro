@@ -13,6 +13,9 @@ const { locale, t } = Astro.props;
 ---
 
 <div class="settings-fab">
+  <button type="button" class="settings-btn" id="settings-btn" title={t.title} aria-label={t.open} data-open-label={t.open} data-close-label={t.close} aria-expanded="false" aria-controls="settings-panel">
+    <i class="fas fa-sliders-h" id="settings-btn-icon" aria-hidden="true"></i>
+  </button>
   <div class="settings-panel" id="settings-panel" role="region" aria-labelledby="settings-title" hidden>
     <p class="settings-title" id="settings-title">{t.title}</p>
     <div class="settings-row">
@@ -121,9 +124,6 @@ const { locale, t } = Astro.props;
       </div>
     </details>
   </div>
-  <button type="button" class="settings-btn" id="settings-btn" title={t.title} aria-label={t.open} data-open-label={t.open} data-close-label={t.close} aria-expanded="false" aria-controls="settings-panel">
-    <i class="fas fa-sliders-h" id="settings-btn-icon" aria-hidden="true"></i>
-  </button>
 </div>
 
 <script>

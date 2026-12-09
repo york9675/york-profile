@@ -90,6 +90,13 @@
   line-height: 1.5;
 }
 
+.expand-list-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
 .stack-techs {
   min-width: 0;
   display: flex;

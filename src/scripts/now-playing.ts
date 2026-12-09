@@ -292,15 +292,36 @@ function stopAllMarquees() {
  */
 function updateNowPlayingStatus(element: HTMLElement | null, isPlaying: boolean, statusText: string, playedAt: number, isError = false) {
   if (!element) return;
-  const fragment = document.createDocumentFragment();
-  if (isPlaying || isError) {
-    const liveDot = document.createElement('span');
-    liveDot.className = isError ? 'np-error-dot' : 'np-live-dot';
-    liveDot.setAttribute('aria-hidden', 'true');
-    fragment.append(liveDot, ' ');
+  const dotClass = isError ? 'np-error-dot' : isPlaying ? 'np-live-dot' : null;
+  const existingDot = element.firstElementChild?.matches('.np-live-dot, .np-error-dot')
+    ? element.firstElementChild
+    : null;
+  const existingText = element.lastElementChild instanceof HTMLElement
+    && element.lastElementChild.classList.contains('np-status-text')
+    ? element.lastElementChild
+    : null;
+
+  if (
+    existingText
+    && element.childNodes.length === (dotClass ? 2 : 1)
+    && ((dotClass && existingDot?.classList.contains(dotClass)) || (!dotClass && !existingDot))
+  ) {
+    if (existingText.textContent !== statusText) existingText.textContent = statusText;
+  } else {
+    const fragment = document.createDocumentFragment();
+    if (dotClass) {
+      const liveDot = document.createElement('span');
+      liveDot.className = dotClass;
+      liveDot.setAttribute('aria-hidden', 'true');
+      fragment.append(liveDot);
+    }
+    const textEl = document.createElement('span');
+    textEl.className = 'np-status-text';
+    textEl.textContent = statusText;
+    fragment.append(textEl);
+    element.replaceChildren(fragment);
   }
-  fragment.append(statusText);
-  element.replaceChildren(fragment);
+
   if (!isPlaying && playedAt) element.title = formatFullDateTime(playedAt);
   else element.removeAttribute('title');
 }

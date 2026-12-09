@@ -51,15 +51,3 @@ export const nowPlayingConfig = {
   username: 'York',
   profileUrl: 'https://listenbrainz.org/user/York/'
 } as const;
-
-export const vercelToolbarConfig = {
-  /**
-   * Vercel project id used by the development-only feedback toolbar script.
-   */
-  projectId: 'prj_bRdDHFkFdH7YZmPcbWgSgB7bA38U',
-
-  /**
-   * Vercel owner/team id used by the development-only feedback toolbar script.
-   */
-  ownerId: 'team_lO4dEQU7946C21LoJmzJTUP7'
-} as const;

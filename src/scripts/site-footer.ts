@@ -40,13 +40,12 @@ function initScrollToTop() {
 }
 
 function initQuote() {
-  const footer = document.querySelector('#site-footer');
   const quote = document.querySelector<HTMLElement>('#footer-quote');
   const quoteText = document.querySelector<HTMLElement>('#footer-quote-text');
   const quoteAuthor = document.querySelector<HTMLElement>('#footer-quote-author');
   const refreshButton = document.querySelector<HTMLButtonElement>('#footer-quote-refresh');
 
-  if (!footer || !quote || !quoteText || !quoteAuthor || !refreshButton) return;
+  if (!quote || !quoteText || !quoteAuthor || !refreshButton) return;
 
   let isLoading = false;
   const loadQuote = async () => {
@@ -76,18 +75,7 @@ function initQuote() {
   };
 
   refreshButton.addEventListener('click', () => void loadQuote());
-
-  if (!('IntersectionObserver' in window)) {
-    void loadQuote();
-    return;
-  }
-
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    observer.disconnect();
-    void loadQuote();
-  }, { rootMargin: '160px' });
-  observer.observe(footer);
+  void loadQuote();
 }
 
 function initFooterSpotlight() {
