@@ -1,3 +1,4 @@
+@layer components {
 /**
  * Links section and Discord panel styles
  */
@@ -19,7 +20,7 @@
 .links-view {
   grid-area: 1 / 1;
   min-width: 0;
-  transition: transform 260ms cubic-bezier(.4, 0, .2, 1), opacity 220ms ease;
+  transition: transform var(--duration-standard) var(--motion-easing-standard), opacity 220ms ease;
   will-change: transform, opacity;
 }
 
@@ -33,7 +34,7 @@
   opacity: 0;
   pointer-events: none;
   padding: 0;
-  background: transparent;
+  background: var(--color-transparent);
 }
 
 #links.is-discord-view .links-view-main {
@@ -49,15 +50,15 @@
 }
 
 .link-group + .link-group {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
 }
 
 .link-group-title {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--space-2);
   font-size: 0.62rem;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 .line-link {
@@ -67,15 +68,15 @@
   gap: 0.6rem;
   padding: 0.55rem 0.3rem 0.55rem 0;
   border: 0;
-  border-bottom: 1px solid var(--line);
-  background: transparent;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  background: var(--color-transparent);
   color: inherit;
   font-size: 0.92rem;
   font-family: inherit;
   text-align: left;
-  letter-spacing: 0.5px;
+  letter-spacing: var(--tracking-small);
   cursor: pointer;
-  transition: background var(--transition), color var(--transition);
+  transition: background var(--motion-transition-standard), color var(--motion-transition-standard);
 }
 
 #discord-link-trigger::after {
@@ -94,9 +95,9 @@
   content: '\2197';
   margin-left: auto;
   opacity: 0;
-  font-size: 1rem;
-  color: var(--muted);
-  transition: opacity var(--transition), transform var(--transition);
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  transition: opacity var(--motion-transition-standard), transform var(--motion-transition-standard);
   transform: translateX(-4px);
 }
 
@@ -106,12 +107,9 @@
   transform: translateX(0);
 }
 
-.line-link:hover {
-  background: var(--surface-hover);
-}
-
+.line-link:hover,
 .line-link:focus-visible {
-  background: var(--surface-hover);
+  background: var(--color-surface-hover);
 }
 
 .line-link .icon {
@@ -129,21 +127,21 @@
 }
 
 .subtext {
-  font-size: 0.72rem;
-  color: var(--muted);
+  font-size: var(--text-micro);
+  color: var(--color-text-muted);
   letter-spacing: 0.25px;
 }
 
 /* Discord before DM section */
 .discord-before-text {
   margin: 0 0 0.78rem;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--fg-soft);
+  font-size: var(--text-emphasis);
+  line-height: var(--line-height-reading);
+  color: var(--color-text-secondary);
 }
 
 .discord-before-text:last-of-type {
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
 .discord-before-text a {
@@ -159,14 +157,15 @@
 }
 
 #discord-back-btn {
-  background: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
+  background: var(--color-neutral-white);
+  color: var(--color-neutral-black);
+  border-color: var(--color-neutral-white);
 }
 
 #discord-back-btn:hover,
 #discord-back-btn:focus-visible {
-  background: #efefef;
-  color: #000000;
-  border-color: #efefef;
+  background: var(--color-control-surface-hover-light);
+  color: var(--color-neutral-black);
+  border-color: var(--color-control-surface-hover-light);
+}
 }

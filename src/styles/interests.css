@@ -1,3 +1,4 @@
+@layer components {
 /**
  * Interest/About section styles
  */
@@ -10,7 +11,7 @@
 }
 
 .interest-block {
-  border-top: 1px solid var(--line);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
   padding-top: 1.4rem;
   display: flex;
   flex-direction: column;
@@ -19,16 +20,16 @@
 
 .interest-title {
   margin: 0;
-  font-size: 0.75rem;
-  letter-spacing: 2px;
+  font-size: var(--text-small);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 .interest-tabs {
-  --interest-tab-bg: #101010;
-  --interest-tab-hover-bg: var(--surface-hover);
-  --interest-tab-active-bg: #151515;
+  --interest-tab-bg: var(--color-neutral-900);
+  --interest-tab-hover-bg: var(--color-surface-hover);
+  --interest-tab-active-bg: var(--color-interest-tab-active);
 
   display: none;
   flex-wrap: wrap;
@@ -41,26 +42,26 @@
 
 .interest-tab {
   background: var(--interest-tab-bg);
-  border: 1px solid var(--line);
-  color: var(--fg);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  color: var(--color-text-primary);
   padding: 0.55rem 0.95rem;
   font-size: 0.78rem;
-  letter-spacing: 1px;
+  letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
   cursor: pointer;
-  transition: border-color var(--transition), color var(--transition), background var(--transition), transform var(--transition);
+  transition: border-color var(--motion-transition-standard), color var(--motion-transition-standard), background var(--motion-transition-standard), transform var(--motion-transition-standard);
 }
 
 .interest-tab:hover,
 .interest-tab:focus-visible {
-  border-color: var(--fg);
+  border-color: var(--color-text-primary);
   background: var(--interest-tab-hover-bg);
 }
 
 .interest-tab.is-active {
   background: var(--interest-tab-active-bg);
-  border-color: var(--fg);
+  border-color: var(--color-text-primary);
   transform: translateY(-1px);
 }
 
@@ -93,11 +94,7 @@
   display: flex;
   gap: 0.9rem;
   flex-direction: column;
-  animation: interestFade 260ms cubic-bezier(.4, 0, .2, 1) both;
-}
-
-.interest-panel.is-active {
-  display: flex;
+  animation: interestFade var(--duration-standard) var(--motion-easing-standard) both;
 }
 
 .interest-block[data-tabs-ready] .interest-panel {
@@ -108,9 +105,9 @@
   display: flex;
 }
 
-.interest-block:not([data-tabs-ready]) .interest-panel + .interest-panel {
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
+:where(.interest-block:not([data-tabs-ready]) .interest-panel + .interest-panel) {
+  padding-top: var(--space-4);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
 }
 
 .interest-panel p {
@@ -130,11 +127,11 @@
 .audio-setup-item {
   display: grid;
   grid-template-columns: minmax(7.5rem, 0.36fr) 1fr;
-  gap: 0.75rem;
+  gap: var(--space-3);
   align-items: start;
   min-width: 0;
   padding: 0.62rem 0;
-  border-bottom: 1px solid var(--line-alt);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
 }
 
 .audio-setup-item:first-child {
@@ -148,9 +145,9 @@
 
 .audio-setup-item dt {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.7rem;
-  letter-spacing: 1px;
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
 }
 
@@ -175,7 +172,7 @@
 }
 
 .audio-setup-detail {
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.86em;
   line-height: 1.45;
 }
@@ -188,9 +185,9 @@
 
 .artist-group-title {
   margin: 0 0 0.4rem;
-  color: var(--muted);
-  font-size: 0.7rem;
-  letter-spacing: 1px;
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
 }
 
@@ -204,17 +201,17 @@
 }
 
 .artist-list li {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  padding: 0.25rem 0.6rem;
-  font-size: 0.8rem;
-  color: var(--fg-soft);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: 999px;
+  padding: var(--space-1) 0.6rem;
+  font-size: var(--text-label);
+  color: var(--color-text-secondary);
   text-decoration: none;
-  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  background: color-mix(in srgb, var(--color-text-primary) 4%, var(--color-transparent));
 }
 
 .artist-groups + .subtext {
-  margin-top: 0.75rem;
+  margin-top: var(--space-3);
 }
 
 @keyframes interestFade {
@@ -229,17 +226,18 @@
 }
 
 html[data-theme="light"] .interest-tabs {
-  --interest-tab-bg: #e2e2e2;
-  --interest-tab-active-bg: #d4d4d4;
+  --interest-tab-bg: var(--color-neutral-200);
+  --interest-tab-active-bg: var(--color-interest-tab-active-light);
 }
 
 @media (max-width: 640px) {
   .interest-tabs {
-    gap: 0.5rem;
+    gap: var(--space-2);
   }
 
   .audio-setup-item {
     grid-template-columns: 1fr;
-    gap: 0.25rem;
+    gap: var(--space-1);
   }
+}
 }

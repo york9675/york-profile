@@ -116,11 +116,8 @@ function initFooterSpotlight() {
 
   updateBrandLayout();
   compactLayout.addEventListener('change', updateBrandLayout);
+  document.fonts.addEventListener('loadingdone', updateBrandLayout);
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  let pointerX = 0;
-  let pointerY = 0;
   let frame: number | null = null;
   const clearSpotlight = () => {
     footer.classList.remove('is-spotlight-active');
@@ -129,11 +126,18 @@ function initFooterSpotlight() {
   };
 
   const updateTheme = () => {
+    updateBrandLayout();
+    void document.fonts.ready.then(updateBrandLayout);
     const theme = document.documentElement.dataset.theme;
     if (theme === 'light' || theme === 'newspaper') clearSpotlight();
   };
   const themeObserver = new MutationObserver(updateTheme);
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let pointerX = 0;
+  let pointerY = 0;
 
   footer.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'touch') return;

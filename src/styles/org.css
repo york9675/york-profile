@@ -1,3 +1,4 @@
+@layer components {
 /**
  * Organization cards and studio section styles
  */
@@ -12,10 +13,10 @@
   display: flex;
   gap: 1.2rem;
   align-items: flex-start;
-  background: #101010;
-  border: 1px solid var(--line);
-  padding: 1rem 1rem 1.1rem;
-  border-radius: var(--radius-md);
+  background: var(--color-neutral-900);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  padding: var(--space-4) var(--space-4) 1.1rem;
+  border-radius: var(--radius-medium);
   position: relative;
   overflow: hidden;
 }
@@ -24,9 +25,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 20% 15%, rgba(255,255,255,0.04), transparent 60%),
-    linear-gradient(125deg, rgba(255,255,255,0.03), transparent 70%);
+  background: radial-gradient(circle at 20% 15%, var(--color-white-overlay-4), var(--color-transparent) 60%),
+    linear-gradient(125deg, var(--color-white-overlay-3), var(--color-transparent) 70%);
   pointer-events: none;
 }
 
@@ -36,15 +36,15 @@
   aspect-ratio: 1;
   border-radius: 10px;
   object-fit: cover;
-  border: 1px solid var(--line-alt);
-  background: #111;
+  border: var(--border-width-default) solid var(--color-border-default);
+  background: var(--color-ink);
   flex-shrink: 0;
 }
 
 .org-text {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .org-name {
@@ -55,17 +55,17 @@
 
 .org-role {
   margin: 0;
-  font-size: 0.7rem;
+  font-size: var(--text-caption);
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
 }
 
 .org-desc {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--fg-soft);
+  font-size: var(--text-emphasis);
+  line-height: var(--line-height-reading);
+  color: var(--color-text-secondary);
   margin: 0;
 }
 
@@ -74,11 +74,10 @@
 }
 
 /* Light mode */
-html[data-theme="light"] .org-card { background: #e2e2e2; }
+html[data-theme="light"] .org-card { background: var(--color-neutral-200); }
 html[data-theme="light"] .org-card::before {
-  background:
-    radial-gradient(circle at 20% 15%, rgba(0,0,0,0.025), transparent 60%),
-    linear-gradient(125deg, rgba(0,0,0,0.015), transparent 70%);
+  background: radial-gradient(circle at 20% 15%, rgba(0, 0, 0, 0.025), var(--color-transparent) 60%),
+    linear-gradient(125deg, rgba(0, 0, 0, 0.015), var(--color-transparent) 70%);
 }
 
 @media (max-width: 760px) {
@@ -91,4 +90,5 @@ html[data-theme="light"] .org-card::before {
     height: auto;
     max-width: 320px;
   }
+}
 }

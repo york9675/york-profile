@@ -1,5 +1,4 @@
-@import url("./global.css");
-
+@layer components {
 :root {
   --terminal-bg: #07110b;
   --terminal-text: #b6f5c8;
@@ -12,6 +11,12 @@
   --terminal-magenta: #d28cff;
   --terminal-cyan: #67e8f9;
   --terminal-palette-black: #18221b;
+  --terminal-scanline: rgba(255, 255, 255, 0.022);
+  --terminal-type-body: clamp(0.78rem, 1.35vw, 0.94rem);
+  --terminal-line-height: 1.48;
+  --z-terminal-overlay: 20;
+  --z-terminal-modal: 30;
+  --z-terminal-alert: 40;
   background: var(--terminal-bg);
   color-scheme: dark;
 }
@@ -33,7 +38,7 @@
 :root[data-cli-theme="mono"] {
   --terminal-bg: #080808;
   --terminal-text: #d7d7d7;
-  --terminal-bright: #fff;
+  --terminal-bright: var(--color-neutral-white);
   --terminal-muted: #7a7a7a;
   --terminal-accent: #f1f1f1;
   --terminal-blue: #bbb;
@@ -61,12 +66,12 @@
 :root[data-cli-theme="dracula"] {
   --terminal-bg: #282a36;
   --terminal-text: #f8f8f2;
-  --terminal-bright: #ffffff;
+  --terminal-bright: var(--color-neutral-white);
   --terminal-muted: #9a9caf;
   --terminal-accent: #50fa7b;
   --terminal-blue: #8be9fd;
   --terminal-yellow: #f1fa8c;
-  --terminal-red: #ff5555;
+  --terminal-red: var(--color-status-danger);
   --terminal-magenta: #ff79c6;
   --terminal-cyan: #8be9fd;
   --terminal-palette-black: #44475a;
@@ -103,7 +108,7 @@
 :root[data-cli-theme="tokyo-night"] {
   --terminal-bg: #1a1b26;
   --terminal-text: #c0caf5;
-  --terminal-bright: #ffffff;
+  --terminal-bright: var(--color-neutral-white);
   --terminal-muted: #828bb8;
   --terminal-accent: #9ece6a;
   --terminal-blue: #7aa2f7;
@@ -159,7 +164,7 @@
 :root[data-cli-theme="one-dark"] {
   --terminal-bg: #282c34;
   --terminal-text: #abb2bf;
-  --terminal-bright: #ffffff;
+  --terminal-bright: var(--color-neutral-white);
   --terminal-muted: #979eaa;
   --terminal-accent: #98c379;
   --terminal-blue: #61afef;
@@ -182,7 +187,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   color: var(--terminal-text);
-  font-family: var(--mono);
+  font-family: var(--font-family-mono);
 }
 
 .cli-page {
@@ -198,7 +203,7 @@ body {
   inset: 0;
   pointer-events: none;
   opacity: 0.1;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-image: linear-gradient(var(--terminal-scanline) 1px, var(--color-transparent) 1px);
   background-size: 100% 4px;
 }
 
@@ -207,7 +212,7 @@ body {
   inset: 0;
   overflow: auto;
   padding: 0;
-  scrollbar-color: var(--terminal-muted) transparent;
+  scrollbar-color: var(--terminal-muted) var(--color-transparent);
   scrollbar-width: thin;
   cursor: text;
 }
@@ -221,7 +226,7 @@ body {
   min-height: 1.48em;
   margin: 0;
   color: var(--terminal-text);
-  font-size: clamp(0.78rem, 1.35vw, 0.94rem);
+  font-size: var(--terminal-type-body);
   line-height: 1.48;
 }
 
@@ -252,7 +257,7 @@ body {
 
 .terminal-line.terminal-fastfetch-line {
   min-height: 1.2em;
-  line-height: 1.2;
+  line-height: var(--line-height-heading);
 }
 
 .terminal-palette-swatch {
@@ -271,12 +276,12 @@ body {
 .terminal-palette-swatch.is-white { background: var(--terminal-text); }
 
 .terminal-palette.is-bright .terminal-palette-swatch.is-black { background: var(--terminal-muted); }
-.terminal-palette.is-bright .terminal-palette-swatch.is-red { background: color-mix(in srgb, var(--terminal-red) 68%, white); }
-.terminal-palette.is-bright .terminal-palette-swatch.is-green { background: color-mix(in srgb, var(--terminal-accent) 68%, white); }
-.terminal-palette.is-bright .terminal-palette-swatch.is-yellow { background: color-mix(in srgb, var(--terminal-yellow) 68%, white); }
-.terminal-palette.is-bright .terminal-palette-swatch.is-blue { background: color-mix(in srgb, var(--terminal-blue) 68%, white); }
-.terminal-palette.is-bright .terminal-palette-swatch.is-magenta { background: color-mix(in srgb, var(--terminal-magenta) 68%, white); }
-.terminal-palette.is-bright .terminal-palette-swatch.is-cyan { background: color-mix(in srgb, var(--terminal-cyan) 68%, white); }
+.terminal-palette.is-bright .terminal-palette-swatch.is-red { background: color-mix(in srgb, var(--terminal-red) 68%, var(--color-neutral-white)); }
+.terminal-palette.is-bright .terminal-palette-swatch.is-green { background: color-mix(in srgb, var(--terminal-accent) 68%, var(--color-neutral-white)); }
+.terminal-palette.is-bright .terminal-palette-swatch.is-yellow { background: color-mix(in srgb, var(--terminal-yellow) 68%, var(--color-neutral-white)); }
+.terminal-palette.is-bright .terminal-palette-swatch.is-blue { background: color-mix(in srgb, var(--terminal-blue) 68%, var(--color-neutral-white)); }
+.terminal-palette.is-bright .terminal-palette-swatch.is-magenta { background: color-mix(in srgb, var(--terminal-magenta) 68%, var(--color-neutral-white)); }
+.terminal-palette.is-bright .terminal-palette-swatch.is-cyan { background: color-mix(in srgb, var(--terminal-cyan) 68%, var(--color-neutral-white)); }
 .terminal-palette.is-bright .terminal-palette-swatch.is-white { background: var(--terminal-bright); }
 
 .terminal-line {
@@ -300,16 +305,16 @@ body {
 .terminal-magenta { color: var(--terminal-magenta); }
 .terminal-cyan { color: var(--terminal-cyan); }
 .terminal-bright { color: var(--terminal-bright); }
-.terminal-bold { font-weight: 700; }
+.terminal-bold { font-weight: var(--font-weight-bold); }
 
 .terminal-command-valid {
   color: var(--terminal-accent);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .terminal-command-invalid {
   color: var(--terminal-red);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .terminal-path-valid {
@@ -365,7 +370,7 @@ body {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-square);
   font: inherit;
   line-height: inherit;
   white-space: pre;
@@ -379,31 +384,31 @@ body {
 
 .terminal-completion-ghost {
   color: var(--terminal-muted);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   text-decoration: none;
 }
 
 .terminal-input {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-decoration);
   display: block;
   width: 100%;
   height: 1.48em;
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-square);
   outline: 0;
-  background: transparent;
-  color: transparent;
-  caret-color: transparent;
+  background: var(--color-transparent);
+  color: var(--color-transparent);
+  caret-color: var(--color-transparent);
   font: inherit;
   line-height: inherit;
-  -webkit-text-fill-color: transparent;
+  -webkit-text-fill-color: var(--color-transparent);
 }
 
 .terminal-input::selection {
-  background: color-mix(in srgb, var(--terminal-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--terminal-accent) 35%, var(--color-transparent));
 }
 
 .terminal-input:focus-visible {
@@ -412,7 +417,7 @@ body {
 
 .terminal-cursor {
   position: absolute;
-  z-index: 2;
+  z-index: var(--z-component-overlay);
   top: 0;
   left: 0;
   width: 1ch;
@@ -422,7 +427,7 @@ body {
   background: var(--terminal-accent);
   color: var(--terminal-bg);
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   line-height: 1.48;
   text-align: center;
   white-space: pre;
@@ -434,40 +439,40 @@ body {
 
 .terminal-cursor[data-style="bar"] {
   width: 0.16em;
-  color: transparent;
+  color: var(--color-transparent);
 }
 
 .terminal-cursor[data-style="underscore"] {
   top: 1.23em;
   width: 1ch;
   height: 0.16em;
-  color: transparent;
+  color: var(--color-transparent);
   line-height: 0;
 }
 
 .terminal-settings-screen {
   position: fixed;
-  z-index: 20;
+  z-index: var(--z-terminal-overlay);
   inset: 0;
   overflow: auto;
   padding: 0;
   background: var(--terminal-bg);
   color: var(--terminal-text);
-  font-size: clamp(0.78rem, 1.35vw, 0.94rem);
+  font-size: var(--terminal-type-body);
   line-height: 1.48;
   white-space: pre;
 }
 
 .terminal-man-screen {
   position: fixed;
-  z-index: 30;
+  z-index: var(--z-terminal-modal);
   inset: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   background: var(--terminal-bg);
   color: var(--terminal-text);
-  font-size: clamp(0.78rem, 1.35vw, 0.94rem);
+  font-size: var(--terminal-type-body);
   line-height: 1.48;
 }
 
@@ -484,7 +489,7 @@ body {
   min-height: 1.48em;
   background: var(--terminal-accent);
   color: var(--terminal-bg);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   white-space: pre;
 }
 
@@ -494,12 +499,12 @@ body {
 
 .terminal-settings-title {
   color: var(--terminal-accent);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .terminal-settings-line.is-selected {
   color: var(--terminal-bright);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .terminal-settings-keys {
@@ -512,7 +517,7 @@ body {
 
 .terminal-top-heading {
   color: var(--terminal-blue);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .terminal-top-process.is-selected {
@@ -534,14 +539,14 @@ body {
 
 .terminal-editor-screen {
   position: fixed;
-  z-index: 40;
+  z-index: var(--z-terminal-alert);
   inset: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   background: var(--terminal-bg);
   color: var(--terminal-text);
-  font-size: clamp(0.78rem, 1.35vw, 0.94rem);
+  font-size: var(--terminal-type-body);
   line-height: 1.32;
 }
 
@@ -551,7 +556,7 @@ body {
   overflow: hidden;
   background: var(--terminal-accent);
   color: var(--terminal-bg);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-align: center;
   text-overflow: ellipsis;
   white-space: pre;
@@ -562,7 +567,7 @@ body {
   min-width: 0;
   min-height: 0;
   overflow: auto;
-  scrollbar-color: var(--terminal-muted) transparent;
+  scrollbar-color: var(--terminal-muted) var(--color-transparent);
   scrollbar-width: thin;
   user-select: none;
 }
@@ -577,7 +582,7 @@ body {
 .terminal-editor-gutter {
   position: sticky;
   left: 0;
-  z-index: 1;
+  z-index: var(--z-decoration);
   flex: none;
   padding-right: 1ch;
   background: var(--terminal-bg);
@@ -597,7 +602,7 @@ body {
   width: 1ch;
   background: var(--terminal-bright);
   color: var(--terminal-bg);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-align: center;
   white-space: pre;
 }
@@ -624,7 +629,7 @@ body {
 .terminal-editor-status.is-prompt {
   background: var(--terminal-bright);
   color: var(--terminal-bg);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-align: left;
 }
 
@@ -682,4 +687,5 @@ body {
 @keyframes cursor-blink {
   0%, 54% { opacity: 1; }
   55%, 100% { opacity: 0; }
+}
 }

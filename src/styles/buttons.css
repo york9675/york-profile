@@ -1,32 +1,29 @@
+@layer components {
 /**
  * Button and interaction element styles
  */
 
 .btn-plain {
   background: none;
-  border: 1px solid var(--line-alt);
-  color: var(--fg);
-  font-family: var(--sans);
+  border: var(--border-width-default) solid var(--color-border-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
   padding: 0.55rem 0.9rem;
-  font-size: 0.7rem;
+  font-size: var(--text-caption);
   letter-spacing: 1.2px;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+  transition: background var(--motion-transition-standard), color var(--motion-transition-standard), border-color var(--motion-transition-standard), transform var(--motion-transition-standard);
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-small);
 }
 
-.btn-plain:hover {
-  background: var(--surface-hover);
-  border-color: var(--fg);
-}
-
+.btn-plain:hover,
 .btn-plain:focus-visible {
-  background: var(--surface-hover);
-  border-color: var(--fg);
+  background: var(--color-surface-hover);
+  border-color: var(--color-text-primary);
 }
 
 .btn-plain:active {
@@ -34,9 +31,9 @@
 }
 
 .btn-arrow .arrow {
-  transition: transform var(--transition);
+  transition: transform var(--motion-transition-standard);
   display: inline-block;
-  font-size: 0.85rem;
+  font-size: var(--text-emphasis);
 }
 
 .btn-arrow:hover .arrow,
@@ -46,4 +43,5 @@
 
 .btn-plain.small {
   padding: 0.4rem 0.7rem;
+}
 }

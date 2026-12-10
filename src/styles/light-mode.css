@@ -1,23 +1,7 @@
-/**
- * Light mode theme overrides
- */
-
-html[data-theme="light"] {
-  --bg: #f4f4f4;
-  --bg-alt: #ebebeb;
-  --fg: #111111;
-  --fg-soft: #333333;
-  --muted: #666666;
-  --line: #d4d4d4;
-  --line-alt: #c8c8c8;
-  --accent: #000;
-  --focus-ring: #000;
-  --surface-hover: #e0e0e0;
-  color-scheme: light;
-}
-
+@layer themes {
 /* Panels */
-html[data-theme="light"] .panel:not(:last-child) {
-  background: var(--bg-alt);
-  border-color: var(--line-alt);
+:where(:root[data-theme="light"]) .panel:not(:last-child) {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-default);
+}
 }

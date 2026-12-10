@@ -1,58 +1,20 @@
+@layer base {
 /**
  * Global styles and design tokens
  */
 
-:root {
-  /* Colors */
-  --bg: #000;
-  --bg-alt: #0d0d0d;
-  --fg: #ffffff;
-  --fg-soft: #dcdcdc;
-  --muted: #888888;
-  --line: #1c1c1c;
-  --line-alt: #262626;
-  --accent: #ffffff;
-  --focus-ring: #ffffff;
-  --danger: #ff5555;
-  --surface-hover: #111111;
-
-  /* Shared layout and spacing */
-  --content-width: 1220px;
-  --page-gutter: clamp(1rem, 3.5vw, 1.4rem);
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-pill: 999px;
-
-  /* Typography */
-  --mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
-  --sans: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
-
-  /* Animations */
-  --ease-standard: cubic-bezier(.4, 0, .2, 1);
-  --transition: 140ms var(--ease-standard);
-
-  color-scheme: dark;
-}
-
 * {
   box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: var(--color-transparent);
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--sans);
+  background: var(--color-surface-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
   font-size: 16px;
   line-height: 1.55;
   text-rendering: optimizeLegibility;
@@ -67,29 +29,29 @@ body {
 }
 
 /* Utilities */
-.mono { font-family: var(--mono); }
-.small { font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase; }
-.muted { color: var(--muted); }
+.mono { font-family: var(--font-family-mono); }
+.small { font-size: var(--text-small); letter-spacing: var(--tracking-small); text-transform: uppercase; }
+.muted { color: var(--color-text-muted); }
 
 /* Typography */
 h1, h2, h3, h4 {
-  font-weight: 600;
-  letter-spacing: 0.5px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-small);
   margin: 0 0 0.7rem;
-  line-height: 1.2;
+  line-height: var(--line-height-heading);
 }
 
 h1 { font-size: clamp(2.2rem, 5vw, 3rem); }
-h2 { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 500; color: var(--muted); }
+h2 { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: var(--font-weight-medium); color: var(--color-text-muted); }
 h3.section-title {
-  font-size: 0.8rem;
+  font-size: var(--text-label);
   text-transform: uppercase;
-  letter-spacing: 2px;
-  border-bottom: 1px solid var(--line-alt);
+  letter-spacing: var(--tracking-label);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
   padding-bottom: 0.6rem;
   margin-top: 0;
   margin-bottom: 1.4rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 h4 {
   font-size: 1.05rem;
@@ -97,37 +59,37 @@ h4 {
 }
 
 p {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-4);
 }
 
 a {
-  color: var(--fg);
+  color: var(--color-text-primary);
   text-decoration: none;
   position: relative;
-  transition: color var(--transition);
+  transition: color var(--motion-transition-standard);
 }
 
 a:hover {
-  color: var(--fg-soft);
+  color: var(--color-text-secondary);
 }
 
 /* Accessibility */
 :focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
+  outline: var(--border-width-strong) solid var(--color-border-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .skip-link {
   position: fixed;
-  z-index: 2000;
+  z-index: var(--z-skip-link);
   top: var(--space-3);
   left: var(--space-3);
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--line-alt);
-  background: var(--bg-alt);
-  color: var(--fg);
+  border: var(--border-width-default) solid var(--color-border-default);
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
   transform: translateY(calc(-100% - var(--space-3)));
-  transition: transform var(--transition);
+  transition: transform var(--motion-transition-standard);
 }
 
 .skip-link:focus-visible {
@@ -135,14 +97,7 @@ a:hover {
 }
 
 ::selection {
-  background: #ffffff;
-  color: #000;
+  background: var(--color-neutral-white);
+  color: var(--color-neutral-black);
 }
-
-/* Reduced motion support */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
 }

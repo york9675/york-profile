@@ -1,9 +1,10 @@
+@layer components {
 /**
  * Site footer layout, badges, quote, and floating back-to-top control.
  */
 
 :root {
-  --footer-spotlight-color: #dce8ff;
+  --footer-spotlight-color: var(--color-spotlight);
 }
 
 .site-footer {
@@ -11,10 +12,10 @@
   width: 100%;
   min-height: 100svh;
   margin: 5rem 0 0;
-  padding: clamp(1.5rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem) 0;
-  font-size: 0.8rem;
-  background: var(--bg-alt);
-  border-top: 1px solid var(--line-alt);
+  padding: clamp(var(--space-5), 5vw, 4rem) clamp(var(--space-5), 5vw, 4rem) 0;
+  font-size: var(--text-label);
+  background: var(--color-surface-raised);
+  border-top: var(--border-width-default) solid var(--color-border-default);
   border-bottom: 0;
   display: flex;
   flex-direction: column;
@@ -24,7 +25,7 @@
 
 .footer-brand {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-decoration);
   width: 100%;
   margin: auto auto 0;
   display: flex;
@@ -36,7 +37,7 @@
 
 .footer-brand-svg {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-decoration);
   display: block;
   width: 100%;
   height: auto;
@@ -45,7 +46,7 @@
 
 .footer-brand-svg text {
   fill: none;
-  font-family: var(--sans);
+  font-family: var(--font-family-sans);
   font-size: 300px;
   font-weight: 750;
   letter-spacing: -8px;
@@ -58,19 +59,19 @@
 }
 
 .footer-brand-outline {
-  stroke: var(--line-alt);
+  stroke: var(--color-border-default);
   stroke-width: 2.5px;
 }
 
 .footer-spotlight {
   position: absolute;
-  z-index: 2;
+  z-index: var(--z-component-overlay);
   top: 0;
   left: 0;
   width: clamp(260px, 38vw, 520px);
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--footer-spotlight-color) 0%, transparent 72%);
+  border-radius: var(--radius-circle);
+  background: radial-gradient(circle, var(--footer-spotlight-color) 0%, var(--color-transparent) 72%);
   opacity: 0;
   mix-blend-mode: screen;
   transition: opacity 2s ease;
@@ -84,7 +85,7 @@
 
 .foot-grid {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-decoration);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -97,7 +98,7 @@
 
 .footer-meta {
   display: grid;
-  gap: 0.25rem;
+  gap: var(--space-1);
 }
 
 .footer-meta p {
@@ -136,7 +137,7 @@
 }
 
 .footer-copyright {
-  font-size: 0.82rem;
+  font-size: var(--text-meta);
 }
 
 .footer-quote {
@@ -151,11 +152,11 @@
 
 .footer-quote-text {
   margin: 0;
-  color: var(--fg-soft);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(0.95rem, 1.45vw, 1.2rem);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-serif-legacy);
+  font-size: clamp(var(--text-secondary), 1.45vw, 1.2rem);
   font-style: italic;
-  line-height: 1.5;
+  line-height: var(--line-height-reading);
 }
 
 .footer-quote-attribution {
@@ -163,17 +164,17 @@
   flex-direction: column;
   align-items: flex-end;
   justify-content: flex-end;
-  gap: 0.25rem;
+  gap: var(--space-1);
   margin-top: 0;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.65rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .footer-quote-attribution cite {
-  color: var(--fg-soft);
-  font-family: var(--sans);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-sans);
   font-size: 1.0rem;
   letter-spacing: normal;
   font-style: normal;
@@ -181,24 +182,24 @@
 }
 
 .footer-quote-attribution strong {
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .footer-quote-refresh {
   padding: 0;
   border: 0;
-  background: transparent;
-  color: var(--muted);
+  background: var(--color-transparent);
+  color: var(--color-text-muted);
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
   cursor: pointer;
-  transition: color var(--transition), opacity var(--transition);
+  transition: color var(--motion-transition-standard), opacity var(--motion-transition-standard);
 }
 
 .footer-quote-refresh:hover,
 .footer-quote-refresh:focus-visible {
-  color: var(--fg);
+  color: var(--color-text-primary);
 }
 
 .footer-quote-refresh[aria-busy="true"] {
@@ -209,23 +210,23 @@
   position: fixed;
   right: calc(1.6rem + env(safe-area-inset-right));
   bottom: calc(1.6rem + env(safe-area-inset-bottom) + 38px + 0.6rem);
-  z-index: 1000;
+  z-index: var(--z-floating-control);
   width: 38px;
   height: 38px;
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--line-alt);
-  border-radius: 50%;
-  background: var(--bg-alt);
-  color: var(--muted);
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-circle);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  box-shadow: var(--shadow-floating);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transform: translateY(6px);
-  transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease, color var(--transition), border-color var(--transition);
+  transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease, color var(--motion-transition-standard), border-color var(--motion-transition-standard);
 }
 
 .scroll-top-fab.is-visible {
@@ -237,8 +238,8 @@
 
 .scroll-top-fab:hover,
 .scroll-top-fab:focus-visible {
-  color: var(--fg);
-  border-color: var(--fg);
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
 }
 
 .scroll-top-fab svg {
@@ -246,7 +247,7 @@
   width: 14px;
   height: 14px;
   fill: none;
-  stroke: currentColor;
+  stroke: var(--color-current);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 2;
@@ -255,7 +256,7 @@
 @media (max-width: 640px) {
   .site-footer {
     min-height: auto;
-    padding: 1.5rem 1.2rem 0;
+    padding: var(--space-5) 1.2rem 0;
   }
 
   .footer-brand {
@@ -293,15 +294,15 @@ html[data-theme="newspaper"] .footer-spotlight {
 }
 
 html[data-theme="light"] .scroll-top-fab {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-light-control);
 }
 
 html[data-theme="newspaper"] .scroll-top-fab {
-  background: #000;
+  background: var(--color-neutral-black);
   border: 0;
-  border-radius: 0;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
-  color: #fff;
+  border-radius: var(--radius-square);
+  box-shadow: var(--shadow-paper-control);
+  color: var(--color-neutral-white);
 }
 
 html[data-theme="light"] .footer-badge-white,
@@ -315,5 +316,6 @@ html[data-theme="newspaper"] .footer-badge-black {
 }
 
 html[data-theme="newspaper"] .footer-meta .footer-copyright {
-  font-size: 0.82rem;
+  font-size: var(--text-meta);
+}
 }

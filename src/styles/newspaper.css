@@ -1,343 +1,329 @@
+@layer themes {
 /* Newspaper theme overrides */
 
-html[data-theme="newspaper"] {
-  --bg: #fdfaf3;           /* Warm paper white */
-  --bg-alt: #f5f1e8;       /* Slightly darker paper */
-  --fg: #1a1a17;           /* Off-black ink */
-  --fg-soft: #2d2d2a;
-  --muted: #6b6357;
-  --line: #d9d1c1;         /* Faint paper folds/lines */
-  --line-alt: #cdc3b1;
-  --accent: #000000;
-  --focus-ring: #1a1a17;
-  color-scheme: light;
-
-  /* Classic Print Font */
-  font-family: 'Noto Serif JP', Georgia, 'Times New Roman', serif;
-}
-
 /* Base Typography adjustments for Print feel */
-html[data-theme="newspaper"] body {
+:where(:root[data-theme="newspaper"]) body {
   line-height: 1.6;
 }
 
-html[data-theme="newspaper"] p {
+:where(:root[data-theme="newspaper"]) p {
   text-align: justify;
   hyphens: auto;
 }
 
 /* Ensure body text uses the newspaper serif across components */
-html[data-theme="newspaper"] body,
-html[data-theme="newspaper"] .content,
-html[data-theme="newspaper"] .panel,
-html[data-theme="newspaper"] .interest-panel,
-html[data-theme="newspaper"] .link-list,
-html[data-theme="newspaper"] .org-text,
-html[data-theme="newspaper"] .np-info {
-  font-family: 'Noto Serif JP', Georgia, 'Times New Roman', serif !important;
-  color: var(--fg) !important;
+:where(:root[data-theme="newspaper"]) body,
+:where(:root[data-theme="newspaper"]) .content,
+:where(:root[data-theme="newspaper"]) .panel,
+:where(:root[data-theme="newspaper"]) .interest-panel,
+:where(:root[data-theme="newspaper"]) .link-list,
+:where(:root[data-theme="newspaper"]) .org-text,
+:where(:root[data-theme="newspaper"]) .np-info {
+  font-family: var(--font-family-editorial);
+  color: var(--color-text-primary);
 }
 
-html[data-theme="newspaper"] .mono {
-  font-family: var(--mono);
+:where(:root[data-theme="newspaper"]) .mono {
+  font-family: var(--font-family-mono);
   font-size: 0.85em;
   opacity: 0.9;
 }
 
 /* Headings - Bold and authoritative like a broadsheet */
-html[data-theme="newspaper"] h1,
-html[data-theme="newspaper"] h2,
-html[data-theme="newspaper"] h3,
-html[data-theme="newspaper"] h4 {
-  font-family: 'Noto Serif JP', Georgia, 'Times New Roman', serif;
-  font-weight: 800;
-  color: #000;
+:where(:root[data-theme="newspaper"]) h1,
+:where(:root[data-theme="newspaper"]) h2,
+:where(:root[data-theme="newspaper"]) h3,
+:where(:root[data-theme="newspaper"]) h4 {
+  font-family: var(--font-family-editorial);
+  font-weight: var(--font-weight-heavy);
+  color: var(--color-neutral-black);
   letter-spacing: -0.01em;
 }
 
-html[data-theme="newspaper"] .primary-name {
+:where(:root[data-theme="newspaper"]) .primary-name {
   font-size: clamp(2.5rem, 6vw, 4rem);
   text-transform: none;
-  border-bottom: 3.5px solid #000;
+  border-bottom: var(--border-width-display) solid var(--color-neutral-black);
   display: inline-block;
   margin-bottom: 0.6rem;
-  line-height: 1;
+  line-height: var(--line-height-tight);
 }
 
-html[data-theme="newspaper"] h3.section-title {
+:where(:root[data-theme="newspaper"]) h3.section-title {
   text-transform: none;
-  padding-bottom: 0.3rem !important;
-  border-bottom: 2px solid #000 !important;
+  padding-bottom: 0.3rem;
+  border-bottom: var(--border-width-strong) solid var(--color-neutral-black);
   letter-spacing: 0.05em;
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 /* Panel styling - less like digital boxes, more like paper sections */
-html[data-theme="newspaper"] .panel {
-  background: var(--bg);
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 1.5rem 0 !important;
-  border-top: none !important;
-  box-shadow: none !important;
+:where(:root[data-theme="newspaper"]) .panel {
+  background: var(--color-surface-canvas);
+  border: none;
+  border-radius: var(--radius-square);
+  padding: var(--space-5) 0;
+  border-top: none;
+  box-shadow: none;
 }
 
-html[data-theme="newspaper"] .panel:not(:last-child) {
-  margin-bottom: 2.5rem;
+:where(:root[data-theme="newspaper"]) .panel:not(:last-child) {
+  margin-bottom: var(--space-7);
 }
 
 /* Organization Cards & Accordions - FIX FOR BLACK BOXES */
-html[data-theme="newspaper"] .org-card,
-html[data-theme="newspaper"] .expand-section {
-  background: var(--bg-alt) !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
+:where(:root[data-theme="newspaper"]) .org-card,
+:where(:root[data-theme="newspaper"]) .expand-section {
+  background: var(--color-surface-raised);
+  border: none;
+  border-radius: var(--radius-square);
+  box-shadow: none;
 }
 
-html[data-theme="newspaper"] .org-card::before {
-  display: none !important; /* Hide digital gradients */
+:where(:root[data-theme="newspaper"]) .org-card::before {
+  display: none; /* Hide digital gradients */
 }
 
 /* Organization avatars should be monochrome to mimic printed logos */
-html[data-theme="newspaper"] .org-avatar {
-  filter: grayscale(1) contrast(1.15) brightness(0.95) !important;
+:where(:root[data-theme="newspaper"]) .org-avatar {
+  filter: grayscale(1) contrast(1.15) brightness(0.95);
   mix-blend-mode: multiply;
-  border: 2px solid #000 !important;
-  background: #fff !important;
+  border: var(--border-width-strong) solid var(--color-neutral-black);
+  background: var(--color-neutral-white);
 }
 
-html[data-theme="newspaper"] .expand-summary {
-  color: #000 !important;
-  font-family: 'Noto Serif JP', Georgia, 'Times New Roman', serif;
-  font-weight: 700;
+:where(:root[data-theme="newspaper"]) .expand-summary {
+  color: var(--color-neutral-black);
+  font-family: var(--font-family-editorial);
+  font-weight: var(--font-weight-bold);
 }
 
-html[data-theme="newspaper"] .expand-summary:hover {
-  background: rgba(0,0,0,0.05) !important;
+:where(:root[data-theme="newspaper"]) .expand-summary:hover {
+  background: var(--color-paper-hover);
 }
 
-html[data-theme="newspaper"] .expand-body-inner {
-  border-top: none !important;
-  background: #fff;
+:where(:root[data-theme="newspaper"]) .expand-body-inner {
+  border-top: none;
+  background: var(--color-neutral-white);
 }
 
-html[data-theme="newspaper"] .expand-item dt {
-  font-weight: 700;
-  color: #000;
+:where(:root[data-theme="newspaper"]) .expand-item dt {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-black);
 }
 
 /* Links - clean and simple */
-html[data-theme="newspaper"] a {
-  color: var(--fg);
+:where(:root[data-theme="newspaper"]) a {
+  color: var(--color-text-primary);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  transition: opacity 0.2s;
+  transition: opacity var(--duration-fade);
 }
 
-html[data-theme="newspaper"] a:hover {
+:where(:root[data-theme="newspaper"]) a:hover {
   opacity: 0.7;
-  color: var(--fg);
+  color: var(--color-text-primary);
 }
 
 /* Reset specific link patterns */
-html[data-theme="newspaper"] a.line-link,
-html[data-theme="newspaper"] a.email-link,
-html[data-theme="newspaper"] .interest-tab,
-html[data-theme="newspaper"] .btn-plain {
-  text-decoration: none !important;
+:where(:root[data-theme="newspaper"]) a.line-link,
+:where(:root[data-theme="newspaper"]) a.email-link,
+:where(:root[data-theme="newspaper"]) .interest-tab,
+:where(:root[data-theme="newspaper"]) .btn-plain {
+  text-decoration: none;
 }
 
-html[data-theme="newspaper"] a.line-link:hover,
-html[data-theme="newspaper"] a.line-link:focus-visible,
-html[data-theme="newspaper"] button.line-link:hover,
-html[data-theme="newspaper"] button.line-link:focus-visible {
-  background: rgba(0,0,0,0.05) !important;
-  color: #000 !important;
-  opacity: 1 !important;
+:where(:root[data-theme="newspaper"]) a.line-link:hover,
+:where(:root[data-theme="newspaper"]) a.line-link:focus-visible,
+:where(:root[data-theme="newspaper"]) button.line-link:hover,
+:where(:root[data-theme="newspaper"]) button.line-link:focus-visible {
+  background: var(--color-paper-hover);
+  color: var(--color-neutral-black);
+  opacity: 1;
 }
 
 /* Overrides for line-link internal text on hover */
-html[data-theme="newspaper"] a.line-link:hover .text,
-html[data-theme="newspaper"] a.line-link:hover .subtext,
-html[data-theme="newspaper"] button.line-link:hover .text,
-html[data-theme="newspaper"] button.line-link:hover .subtext {
-  color: #000 !important;
+:where(:root[data-theme="newspaper"]) a.line-link:hover .text,
+:where(:root[data-theme="newspaper"]) a.line-link:hover .subtext,
+:where(:root[data-theme="newspaper"]) button.line-link:hover .text,
+:where(:root[data-theme="newspaper"]) button.line-link:hover .subtext {
+  color: var(--color-neutral-black);
 }
 
-html[data-theme="newspaper"] button.line-link:hover::after,
-html[data-theme="newspaper"] button.line-link:focus-visible::after {
-  color: #000;
+:where(:root[data-theme="newspaper"]) button.line-link:hover::after,
+:where(:root[data-theme="newspaper"]) button.line-link:focus-visible::after {
+  color: var(--color-neutral-black);
 }
 
 /* Buttons and Tabs - Broadside Print Look */
-html[data-theme="newspaper"] .interest-tab,
-html[data-theme="newspaper"] .btn-plain,
-html[data-theme="newspaper"] .toggle-btn {
-  background: #fff !important;
-  color: #000 !important;
-  border: 1.5px solid #000 !important;
-  border-radius: 0 !important;
-  font-family: 'Noto Serif JP', Georgia, 'Times New Roman', serif;
+:where(:root[data-theme="newspaper"]) .interest-tab,
+:where(:root[data-theme="newspaper"]) .btn-plain,
+:where(:root[data-theme="newspaper"]) .toggle-btn {
+  background: var(--color-neutral-white);
+  color: var(--color-neutral-black);
+  border: var(--border-width-medium) solid var(--color-neutral-black);
+  border-radius: var(--radius-square);
+  font-family: var(--font-family-editorial);
   text-transform: uppercase;
-  font-weight: 800;
-  letter-spacing: 1px;
-  box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: var(--tracking-wide);
+  box-shadow: var(--shadow-paper-button);
 }
 
-html[data-theme="newspaper"] .interest-tab.is-active,
-html[data-theme="newspaper"] .interest-tab:hover,
-html[data-theme="newspaper"] .btn-plain:hover {
-  background: #000 !important;
-  color: #fff !important;
-  transform: translate(-1px, -1px) !important;
-  box-shadow: 4px 4px 0 rgba(0,0,0,0.2) !important;
+:where(:root[data-theme="newspaper"]) .interest-tab.is-active,
+:where(:root[data-theme="newspaper"]) .interest-tab:hover,
+:where(:root[data-theme="newspaper"]) .btn-plain:hover {
+  background: var(--color-neutral-black);
+  color: var(--color-neutral-white);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-paper-control);
 }
 
-html[data-theme="newspaper"] .toggle-btn[aria-checked="true"] {
-  background: #111 !important;
-  border-color: #000 !important;
+:where(:root[data-theme="newspaper"]) .toggle-btn[aria-checked="true"] {
+  background: var(--color-ink);
+  border-color: var(--color-neutral-black);
 }
 
-html[data-theme="newspaper"] .toggle-btn[aria-checked="false"] {
-  background: #fff !important;
+:where(:root[data-theme="newspaper"]) .toggle-btn[aria-checked="false"] {
+  background: var(--color-neutral-white);
 }
 
-html[data-theme="newspaper"] .toggle-thumb {
-  background: #6f6f6f;
+:where(:root[data-theme="newspaper"]) .toggle-thumb {
+  background: var(--color-neutral-mid-grey);
 }
 
-html[data-theme="newspaper"] .toggle-btn[aria-checked="true"] .toggle-thumb {
-  background: #d8d8d8;
+:where(:root[data-theme="newspaper"]) .toggle-btn[aria-checked="true"] .toggle-thumb {
+  background: var(--color-neutral-300);
 }
 
-html[data-theme="newspaper"] .toggle-btn[aria-checked="false"] .toggle-thumb {
-  background: #6f6f6f;
+:where(:root[data-theme="newspaper"]) .toggle-btn[aria-checked="false"] .toggle-thumb {
+  background: var(--color-neutral-mid-grey);
 }
 
 /* Settings elements */
-html[data-theme="newspaper"] .settings-panel {
-  background: #fff;
-  border: 2px solid #000;
-  border-radius: 0;
-  box-shadow: 10px 10px 0 rgba(0,0,0,0.15);
+:where(:root[data-theme="newspaper"]) .settings-panel {
+  background: var(--color-neutral-white);
+  border: var(--border-width-strong) solid var(--color-neutral-black);
+  border-radius: var(--radius-square);
+  box-shadow: var(--shadow-paper-panel);
 }
 
-html[data-theme="newspaper"] .theme-select {
-  background: #fff;
-  border: 1.5px solid #000;
-  border-radius: 0;
-  font-family: 'Noto Serif JP', Georgia, 'Times New Roman', serif;
-  font-weight: 700;
+:where(:root[data-theme="newspaper"]) .theme-select {
+  background: var(--color-neutral-white);
+  border: var(--border-width-medium) solid var(--color-neutral-black);
+  border-radius: var(--radius-square);
+  font-family: var(--font-family-editorial);
+  font-weight: var(--font-weight-bold);
 }
 
 /* Settings FAB */
-html[data-theme="newspaper"] .settings-btn {
-  background: #000 !important;
-  color: #fff !important;
-  border: none !important;
-  box-shadow: 4px 4px 0 rgba(0,0,0,0.2) !important;
-  border-radius: 0 !important;
+:where(:root[data-theme="newspaper"]) .settings-btn {
+  background: var(--color-neutral-black);
+  color: var(--color-neutral-white);
+  border: none;
+  box-shadow: var(--shadow-paper-control);
+  border-radius: var(--radius-square);
 }
 
 /* Now Playing specific look */
-html[data-theme="newspaper"] #now-playing::before {
-  display: none !important; /* Hide the color background gradient */
+:where(:root[data-theme="newspaper"]) #now-playing::before {
+  display: none; /* Hide the color background gradient */
 }
 
-html[data-theme="newspaper"] .np-widget {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
+:where(:root[data-theme="newspaper"]) .np-widget {
+  background: var(--color-transparent);
+  border: none;
+  border-radius: var(--radius-square);
 }
 
-html[data-theme="newspaper"] .np-inner {
+:where(:root[data-theme="newspaper"]) .np-inner {
   padding: 0.15rem 0;
 }
 
-html[data-theme="newspaper"] .np-header {
-  border-bottom: none !important;
-  padding-bottom: 0 !important;
-  margin-bottom: 1rem !important;
+:where(:root[data-theme="newspaper"]) .np-header {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: var(--space-4);
 }
 
-html[data-theme="newspaper"] .np-art-link {
-  border-color: #000 !important;
-  background-color: #fff !important;
+:where(:root[data-theme="newspaper"]) .np-art-link {
+  border-color: var(--color-neutral-black);
+  background-color: var(--color-neutral-white);
 }
 
-html[data-theme="newspaper"] .np-status .np-live-dot {
-  background: #7b7b7b !important;
+:where(:root[data-theme="newspaper"]) .np-status .np-live-dot {
+  background: var(--color-paper-live);
 }
 
-html[data-theme="newspaper"] .np-status .np-error-dot {
-  background: #8b8b8b !important;
+:where(:root[data-theme="newspaper"]) .np-status .np-error-dot {
+  background: var(--color-paper-error);
 }
 
-html[data-theme="newspaper"] .np-art {
+:where(:root[data-theme="newspaper"]) .np-art {
   filter: grayscale(1) contrast(1.2) sepia(0.2);
-  border: 1.5px solid #000;
+  border: var(--border-width-medium) solid var(--color-neutral-black);
   padding: 2px;
-  background: #fff;
+  background: var(--color-neutral-white);
 }
 
 /* Fullscreen Now Playing Viewer Fixes */
-html[data-theme="newspaper"] .np-fullscreen-viewer {
-  background: rgba(0,0,0,0.95);
+:where(:root[data-theme="newspaper"]) .np-fullscreen-viewer {
+  background: var(--color-paper-overlay);
 }
 
-html[data-theme="newspaper"] .np-fs-status,
-html[data-theme="newspaper"] .np-fs-track,
-html[data-theme="newspaper"] .np-fs-artist,
-html[data-theme="newspaper"] .np-fs-album {
-  color: #fff !important;
+:where(:root[data-theme="newspaper"]) .np-fs-status,
+:where(:root[data-theme="newspaper"]) .np-fs-track,
+:where(:root[data-theme="newspaper"]) .np-fs-artist,
+:where(:root[data-theme="newspaper"]) .np-fs-album {
+  color: var(--color-neutral-white);
 }
 
 /* Keep viewer controls consistent with their shared style in every theme. */
-html[data-theme="newspaper"] .np-viewer-control {
-  background: rgba(102, 113, 115, 0.5);
-  color: #fff;
+:where(:root[data-theme="newspaper"]) .np-viewer-control {
+  background: var(--color-viewer-control);
+  color: var(--color-neutral-white);
   border: none;
   text-decoration: none;
 }
 
-html[data-theme="newspaper"] .np-viewer-control:hover {
-  background: rgba(32, 38, 39, 0.9);
-  color: #fff;
+:where(:root[data-theme="newspaper"]) .np-viewer-control:hover {
+  background: var(--color-viewer-control-hover);
+  color: var(--color-neutral-white);
   opacity: 1;
 }
 
-html[data-theme="newspaper"] .np-viewer-control:focus-visible {
-  outline: 2px solid #fff;
+:where(:root[data-theme="newspaper"]) .np-viewer-control:focus-visible {
+  outline: var(--border-width-strong) solid var(--color-neutral-white);
   outline-offset: 2px;
 }
 
 /* Masthead (Header) */
-html[data-theme="newspaper"] .site-header {
-  border: 1px solid var(--line);
-  padding-bottom: 2.5rem;
-  margin-bottom: 2.5rem;
+:where(:root[data-theme="newspaper"]) .site-header {
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  padding-bottom: var(--space-7);
+  margin-bottom: var(--space-7);
 }
 
-html[data-theme="newspaper"] .avatar {
+:where(:root[data-theme="newspaper"]) .avatar {
   /* personal avatar: monochrome (printed-ink look) */
-  filter: grayscale(1) contrast(1.15) brightness(0.95) !important;
+  filter: grayscale(1) contrast(1.15) brightness(0.95);
   mix-blend-mode: multiply;
-  border: 2px solid #000 !important;
+  border: var(--border-width-strong) solid var(--color-neutral-black);
   padding: 4px;
-  background: #fff !important;
-  border-radius: 0 !important;
+  background: var(--color-neutral-white);
+  border-radius: var(--radius-square);
 }
 
 /* Small caps for metadata */
-html[data-theme="newspaper"] .small {
+:where(:root[data-theme="newspaper"]) .small {
   text-transform: uppercase;
-  font-weight: 800;
-  color: #000;
+  font-weight: var(--font-weight-heavy);
+  color: var(--color-neutral-black);
   letter-spacing: 0.05em;
 }
 
 /* Ensure selection is readable */
-html[data-theme="newspaper"] ::selection { background: #000; color: #fff; }
+:where(:root[data-theme="newspaper"]) ::selection { background: var(--color-neutral-black); color: var(--color-neutral-white); }
+}

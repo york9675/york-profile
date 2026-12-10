@@ -1,15 +1,16 @@
+@layer components {
 /**
  * Expandable details section styles
  */
 
 .expand-section {
-  border: 1px solid var(--line-alt);
-  border-radius: var(--radius-md);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-medium);
   overflow: hidden;
 }
 
 .expand-section + .expand-section {
-  margin-top: 0.5rem;
+  margin-top: var(--space-2);
 }
 
 .expand-summary {
@@ -17,15 +18,15 @@
   cursor: pointer;
   padding: 0.65rem 0.9rem;
   font-size: 0.83rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: 0.4px;
-  color: var(--fg-soft);
+  color: var(--color-text-secondary);
   display: flex;
   align-items: center;
   justify-content: space-between;
   user-select: none;
-  transition: background var(--transition), color var(--transition);
-  gap: 0.5rem;
+  transition: background var(--motion-transition-standard), color var(--motion-transition-standard);
+  gap: var(--space-2);
 }
 
 .expand-summary::-webkit-details-marker {
@@ -34,11 +35,11 @@
 
 .expand-summary::after {
   content: '+';
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--muted);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
   flex-shrink: 0;
-  transition: color var(--transition);
+  transition: color var(--motion-transition-standard);
 }
 
 .expand-section.is-visually-open > .expand-summary::after {
@@ -46,8 +47,8 @@
 }
 
 .expand-summary:hover {
-  background: var(--surface-hover);
-  color: var(--fg);
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
 }
 
 .expand-body {
@@ -56,8 +57,8 @@
 }
 
 .expand-body-inner {
-  padding: 0.6rem 0.9rem 0.75rem;
-  border-top: 1px solid var(--line-alt);
+  padding: 0.6rem 0.9rem var(--space-3);
+  border-top: var(--border-width-default) solid var(--color-border-default);
 }
 
 .expand-list {
@@ -76,25 +77,25 @@
 }
 
 .expand-item dt {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--fg);
+  font-size: var(--text-meta);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
   white-space: normal;
 }
 
 .expand-item dd {
   min-width: 0;
   margin: 0;
-  font-size: 0.82rem;
-  color: var(--muted);
-  line-height: 1.5;
+  font-size: var(--text-meta);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-reading);
 }
 
 .expand-list-note {
   margin: 0.55rem 0 0;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--fg);
+  font-size: var(--text-meta);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
 }
 
 .stack-techs {
@@ -108,7 +109,7 @@
 .stack-tech {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--space-1);
   white-space: nowrap;
 }
 
@@ -123,4 +124,5 @@
 .stack-tech-icon[data-icon="aws"] {
   width: 1.67em;
   flex-basis: 1.67em;
+}
 }

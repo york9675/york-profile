@@ -1,0 +1,215 @@
+/**
+ * Shared design tokens. Literal design values live here; component sheets use
+ * semantic names so theme and scale changes remain centralized.
+ */
+
+@layer reset, tokens, base, components, utilities, themes, accessibility;
+
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    /* Brand and neutral palette */
+    --color-neutral-white: #fff;
+    --color-neutral-black: #000;
+    --color-ink: #111;
+    --color-ink-soft: #1a1a1a;
+    --color-ink-muted: #2b2b2b;
+    --color-ink-subtle: #555;
+    --color-neutral-mid-grey: #6f6f6f;
+    --color-neutral-toggle-active-light: #c4c4c4;
+    --color-neutral-status-light: #f2f2f2;
+    --color-neutral-50: #f4f4f4;
+    --color-neutral-200: #e2e2e2;
+    --color-neutral-250: #e0e0e0;
+    --color-neutral-300: #d8d8d8;
+    --color-neutral-400: #c8c8c8;
+    --color-neutral-800: #222;
+    --color-neutral-900: #101010;
+    --color-neutral-950: #0e0e0e;
+    --color-transparent: transparent;
+    --color-current: currentColor;
+    --color-rgb-white: 255, 255, 255;
+    --color-rgb-black: 0, 0, 0;
+
+    /* Theme-aware roles: dark is the default */
+    --color-brand: var(--color-neutral-white);
+    --color-surface-canvas: var(--color-neutral-black);
+    --color-surface-raised: #0d0d0d;
+    --color-surface-hover: #111;
+    --color-text-primary: var(--color-neutral-white);
+    --color-text-secondary: #dcdcdc;
+    --color-text-muted: #888;
+    --color-border-subtle: #1c1c1c;
+    --color-border-default: #262626;
+    --color-border-focus: var(--color-neutral-white);
+    --color-status-danger: #ff5555;
+    --color-status-live: #1db954;
+    --color-status-notice: #0078d7;
+
+    /* Theme component colors */
+    --color-control-track: #2a2a2a;
+    --color-control-track-border: #3b3b3b;
+    --color-control-thumb-border: #f0f0f0;
+    --color-control-toggle-light: #d0d0d0;
+    --color-control-border-light: #b8b8b8;
+    --color-control-surface-hover-light: #efefef;
+    --color-artwork-surface-light: #ededed;
+
+    /* Paper theme palette */
+    --color-paper-canvas: #fdfaf3;
+    --color-paper-surface: #f5f1e8;
+    --color-paper-ink: #1a1a17;
+    --color-paper-ink-soft: #2d2d2a;
+    --color-paper-muted: #6b6357;
+    --color-paper-border: #d9d1c1;
+    --color-paper-border-strong: #cdc3b1;
+    --color-paper-hover: rgba(0, 0, 0, 0.05);
+    --color-paper-white: #fff;
+    --color-paper-black: #000;
+    --color-paper-live: #7b7b7b;
+    --color-paper-error: #8b8b8b;
+    --color-paper-overlay: rgba(0, 0, 0, 0.95);
+
+    /* Overlays and decorative colors */
+    --color-black-overlay-40: rgba(0, 0, 0, 0.4);
+    --color-black-overlay-50: rgba(0, 0, 0, 0.5);
+    --color-black-overlay-70: rgba(0, 0, 0, 0.7);
+    --color-black-overlay-72: rgba(0, 0, 0, 0.72);
+    --color-black-overlay-80: rgba(0, 0, 0, 0.8);
+    --color-white-overlay-3: rgba(255, 255, 255, 0.03);
+    --color-white-overlay-4: rgba(255, 255, 255, 0.04);
+    --color-white-overlay-50: rgba(255, 255, 255, 0.5);
+    --color-white-overlay-70: rgba(255, 255, 255, 0.7);
+    --color-white-overlay-80: rgba(255, 255, 255, 0.8);
+    --color-viewer-control: rgba(102, 113, 115, 0.5);
+    --color-viewer-control-hover: rgba(32, 38, 39, 0.9);
+    --color-live-glow: rgba(29, 185, 84, 0.9);
+    --color-error-glow: rgba(255, 85, 85, 0.9);
+    --color-spotlight: #dce8ff;
+    --color-interest-tab-active: #151515;
+    --color-interest-tab-active-light: #d4d4d4;
+
+    /* Typography */
+    --font-family-sans: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-family-mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+    --font-family-editorial: 'Noto Serif JP', Georgia, 'Times New Roman', serif;
+    --font-family-not-found: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    --font-family-not-found-mono: "Cascadia Mono", "Segoe UI Mono", monospace;
+    --font-family-serif-legacy: Georgia, 'Times New Roman', serif;
+
+    /* Shared type scale */
+    --text-caption: 0.7rem;
+    --text-micro: 0.72rem;
+    --text-small: 0.75rem;
+    --text-label: 0.8rem;
+    --text-meta: 0.82rem;
+    --text-emphasis: 0.85rem;
+    --text-secondary: 0.95rem;
+    --text-base: 1rem;
+    --line-height-reading: 1.5;
+    --line-height-heading: 1.2;
+    --line-height-tight: 1;
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-heavy: 800;
+    --tracking-small: 0.5px;
+    --tracking-label: 2px;
+    --tracking-wide: 1px;
+
+    /* Layout and shared spacing scale, smallest to largest */
+    --layout-content-width: 1220px;
+    --layout-page-gutter: clamp(1rem, 3.5vw, 1.4rem);
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 2.5rem;
+
+    /* Borders, radii, shadows, and stacking */
+    --border-width-default: 1px;
+    --border-width-medium: 1.5px;
+    --border-width-strong: 2px;
+    --border-width-display: 3.5px;
+    --focus-ring-offset: 3px;
+    --radius-small: 4px;
+    --radius-medium: 6px;
+    --radius-large: 8px;
+    --radius-pill: 999px;
+    --radius-circle: 50%;
+    --radius-square: 0;
+    --shadow-floating: 0 2px 14px rgba(0, 0, 0, 0.4);
+    --shadow-control: 0 2px 14px rgba(0, 0, 0, 0.55);
+    --shadow-panel: 0 4px 28px rgba(0, 0, 0, 0.65);
+    --shadow-viewer: 0 10px 40px rgba(0, 0, 0, 0.4);
+    --shadow-image: 0 30px 80px rgba(0, 0, 0, 0.6);
+    --shadow-light-control: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-light-panel: 0 6px 18px rgba(0, 0, 0, 0.12);
+    --shadow-paper-control: 4px 4px 0 rgba(0, 0, 0, 0.2);
+    --shadow-paper-button: 3px 3px 0 rgba(0, 0, 0, 0.1);
+    --shadow-paper-panel: 10px 10px 0 rgba(0, 0, 0, 0.15);
+    --shadow-text-heading: 0 4px 16px var(--color-black-overlay-50);
+    --shadow-text-subtle: 0 4px 18px var(--color-black-overlay-72);
+    --shadow-live-glow: 0 0 12px var(--color-live-glow);
+    --shadow-error-glow: 0 0 12px var(--color-error-glow);
+    --z-base: 0;
+    --z-decoration: 1;
+    --z-component-overlay: 2;
+    --z-control: 3;
+    --z-canvas-rain: 100;
+    --z-canvas-snow: 101;
+    --z-floating-control: 1000;
+    --z-settings: 1001;
+    --z-artwork-viewer: 1002;
+    --z-skip-link: 2000;
+
+    /* Motion */
+    --motion-easing-standard: cubic-bezier(.4, 0, .2, 1);
+    --motion-easing-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --motion-easing-in: cubic-bezier(0.4, 0, 1, 1);
+    --z-behind: -1;
+    --duration-fast: 140ms;
+    --duration-standard: 260ms;
+    --duration-ui: 160ms;
+    --duration-fade: 0.2s;
+    --motion-transition-standard: var(--duration-fast) var(--motion-easing-standard);
+
+    /* Shared decorative recipes */
+    --gradient-skeleton-dark: linear-gradient(100deg, #1a1a1a 18%, #2b2b2b 42%, #1a1a1a 64%);
+    --gradient-skeleton-light: linear-gradient(100deg, #d8d8d8 18%, #c8c8c8 42%, #d8d8d8 64%);
+  }
+
+  :root[data-theme="light"] {
+    --color-brand: #000;
+    --color-surface-canvas: #f4f4f4;
+    --color-surface-raised: #ebebeb;
+    --color-surface-hover: #e0e0e0;
+    --color-text-primary: #111;
+    --color-text-secondary: #333;
+    --color-text-muted: #666;
+    --color-border-subtle: #d4d4d4;
+    --color-border-default: #c8c8c8;
+    --color-border-focus: #000;
+    color-scheme: light;
+  }
+
+  :root[data-theme="newspaper"] {
+    --color-brand: var(--color-paper-black);
+    --color-surface-canvas: var(--color-paper-canvas);
+    --color-surface-raised: var(--color-paper-surface);
+    --color-surface-hover: var(--color-paper-hover);
+    --color-text-primary: var(--color-paper-ink);
+    --color-text-secondary: var(--color-paper-ink-soft);
+    --color-text-muted: var(--color-paper-muted);
+    --color-border-subtle: var(--color-paper-border);
+    --color-border-default: var(--color-paper-border-strong);
+    --color-border-focus: var(--color-paper-ink);
+    --font-family-sans: var(--font-family-editorial);
+    color-scheme: light;
+  }
+}
