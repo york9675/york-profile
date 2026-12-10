@@ -6,3 +6,4 @@ dist/
 .pnpm-store/
 .vercel
 .env*
+.agents/
