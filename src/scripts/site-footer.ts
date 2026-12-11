@@ -23,7 +23,7 @@ function initScrollToTop() {
 
     frame = window.requestAnimationFrame(() => {
       frame = null;
-      const visible = window.scrollY > 160 || button === document.activeElement;
+      const visible = window.scrollY > 160 || button.matches(':focus-visible');
       button.classList.toggle('is-visible', visible);
       button.setAttribute('aria-hidden', String(!visible));
       button.tabIndex = visible ? 0 : -1;
@@ -36,6 +36,7 @@ function initScrollToTop() {
   button.addEventListener('click', () => {
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     window.scrollTo({ top: 0, behavior });
+    updateVisibility();
   });
 }
 
