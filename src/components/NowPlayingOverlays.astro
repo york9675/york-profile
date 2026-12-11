@@ -23,7 +23,7 @@ const { t } = Astro.props;
     </div>
     <div class="np-iv-info">
       <p class="np-iv-title" id="np-iv-album-title">—</p>
-      <p class="np-iv-artist"><a id="np-iv-artist" target="_blank" rel="noopener noreferrer">—</a></p>
+      <p class="np-iv-artist"><span id="np-iv-artist"><a target="_blank" rel="noopener noreferrer">—</a></span></p>
       <a id="np-iv-link" target="_blank" rel="noopener noreferrer" class="btn-plain np-iv-btn btn-arrow">
         <i class="fas fa-compact-disc" aria-hidden="true"></i> {t.viewInMusicBrainz} <span class="arrow" aria-hidden="true">→</span>
       </a>
@@ -44,7 +44,7 @@ const { t } = Astro.props;
     <div class="np-fs-info">
       <p class="np-fs-status" id="np-fs-status"><span class="np-status-text">Loading…</span></p>
       <h2 class="np-fs-track" id="np-fs-track">—</h2>
-      <h3 class="np-fs-artist" id="np-fs-artist">—</h3>
+      <h3 class="np-fs-artist" id="np-fs-artist"><a target="_blank" rel="noopener noreferrer">—</a></h3>
       <p class="np-fs-album" id="np-fs-album">—</p>
     </div>
   </div>

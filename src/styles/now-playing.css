@@ -345,6 +345,13 @@
   line-height: 1.24;
 }
 
+.np-artist > span {
+  display: inline-block;
+  width: max-content;
+  min-width: max-content;
+  white-space: nowrap;
+}
+
 .np-artist a,
 .np-album a {
   position: relative;
@@ -399,11 +406,18 @@
 }
 
 .np-widget.is-loading .np-artist a {
-  min-width: min(100%, 14ch);
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.np-widget.is-loading .np-artist > span {
+  width: min(100%, 18ch);
+  min-width: 0;
 }
 
 .np-widget.is-loading .np-artist a::after {
-  width: min(100%, 14ch);
+  width: 100%;
 }
 
 .np-widget.is-loading .np-album a {
@@ -987,6 +1001,19 @@ html[data-theme="light"] .np-fs-info {
   font-size: clamp(1.35rem, 2vw, 2rem);
   font-weight: var(--font-weight-semibold);
   line-height: 1.25;
+}
+
+.np-fs-artist a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color var(--motion-transition-standard);
+}
+
+.np-fs-artist a:hover,
+.np-fs-artist a:focus-visible {
+  text-decoration-color: currentColor;
 }
 
 .np-fs-album {

@@ -231,8 +231,67 @@ function getMusicBrainzEntityUrl(
   return search.href;
 }
 
+type ArtistLink = { name: string; url: string; joinPhrase: string };
+
+type ListenBrainzArtistMapping = {
+  artist_credit_name?: string;
+  artist_mbid?: string;
+  join_phrase?: string;
+};
+
+function getArtistLinks(
+  rawArtist: string,
+  artistNames: string[] | undefined,
+  artistMbids: string[] | undefined,
+  mappedArtists: ListenBrainzArtistMapping[] | undefined,
+  fallbackName: string
+): ArtistLink[] {
+  const mapped = mappedArtists || [];
+  const credits = artistNames?.length
+    ? artistNames.map((name, index) => ({ name, index })).filter(({ name }) => Boolean(name))
+    : mapped.flatMap((artist, index) => artist.artist_credit_name
+      ? [{ name: artist.artist_credit_name, index }]
+      : []);
+  if (!credits.length) credits.push({ name: fallbackName, index: 0 });
+  let searchFrom = 0;
+
+  return credits.map(({ name, index: sourceIndex }, creditIndex) => {
+    const position = rawArtist.indexOf(name, searchFrom);
+    const joinPhrase = creditIndex === 0
+      ? ''
+      : position >= searchFrom && position !== -1
+        ? rawArtist.slice(searchFrom, position)
+        : mapped[sourceIndex - 1]?.join_phrase || ' ';
+
+    if (position !== -1) searchFrom = position + name.length;
+
+    return {
+      name,
+      url: getMusicBrainzEntityUrl('artist', artistMbids?.[sourceIndex] || mapped[sourceIndex]?.artist_mbid, name),
+      joinPhrase
+    };
+  });
+}
+
+function renderArtistLinks(element: HTMLElement | null, artists: ArtistLink[]) {
+  if (!element) return;
+
+  const fragment = document.createDocumentFragment();
+  for (const artist of artists) {
+    if (artist.joinPhrase) fragment.append(document.createTextNode(artist.joinPhrase));
+
+    const link = document.createElement('a');
+    link.href = artist.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = artist.name;
+    fragment.append(link);
+  }
+  element.replaceChildren(fragment);
+}
+
 type NowPlayingState =
-  | { kind: 'track'; trackKey: string; isPlaying: boolean; playedAt: number; title: string; artist: string; album: string; art: string; artworkCandidates: string[]; artistUrl: string; trackUrl: string; albumUrl: string }
+  | { kind: 'track'; trackKey: string; isPlaying: boolean; playedAt: number; title: string; artist: string; artistLinks: ArtistLink[]; album: string; art: string; artworkCandidates: string[]; trackUrl: string; albumUrl: string }
   | { kind: 'empty' }
   | { kind: 'error' };
 
@@ -245,6 +304,7 @@ type ListenBrainzListen = {
     additional_info?: {
       cover_art?: string;
       artist_mbids?: string[];
+      artist_names?: string[];
       recording_mbid?: string;
       release_mbid?: string;
       release_group_mbid?: string;
@@ -257,6 +317,7 @@ type ListenBrainzListen = {
       release_mbid?: string;
       release_group_mbid?: string;
       artist_mbids?: string[];
+      artists?: ListenBrainzArtistMapping[];
     };
   };
 };
@@ -403,7 +464,7 @@ function setNowPlayingLoading(isLoading: boolean) {
  */
 function setNowPlayingStateMessage(message: string, statusMessage: string, isError = false) {
   const trackEl = $<HTMLAnchorElement>('#np-track');
-  const artistEl = $<HTMLAnchorElement>('#np-artist');
+  const artistEl = $('#np-artist');
   const albumEl = $<HTMLAnchorElement>('#np-album');
   const artEl = $<HTMLImageElement>('#np-art');
   const artLinkEl = $<HTMLButtonElement>('#np-art-link');
@@ -424,7 +485,6 @@ function setNowPlayingStateMessage(message: string, statusMessage: string, isErr
   }
   if (artistEl) {
     artistEl.textContent = '';
-    artistEl.removeAttribute('href');
   }
   if (albumEl) {
     albumEl.textContent = '';
@@ -542,10 +602,12 @@ function setArtworkBackground(element: HTMLElement, value: string) {
 function renderTrack(state: Extract<NowPlayingState, { kind: 'track' }>) {
   const previousState = currentState;
   const trackChanged = previousState?.kind !== 'track' || previousState.trackKey !== state.trackKey;
+  const artistLinksChanged = previousState?.kind !== 'track'
+    || JSON.stringify(previousState.artistLinks) !== JSON.stringify(state.artistLinks);
   const metadataChanged = trackChanged || previousState?.kind !== 'track'
     || previousState.art !== state.art
     || previousState.artworkCandidates.join('|') !== state.artworkCandidates.join('|')
-    || previousState.artistUrl !== state.artistUrl
+    || artistLinksChanged
     || previousState.trackUrl !== state.trackUrl
     || previousState.albumUrl !== state.albumUrl;
   const statusText = state.isPlaying
@@ -558,7 +620,7 @@ function renderTrack(state: Extract<NowPlayingState, { kind: 'track' }>) {
   if (metadataChanged) {
     const text = getRuntimeText();
     const trackEl = $<HTMLAnchorElement>('#np-track');
-    const artistEl = $<HTMLAnchorElement>('#np-artist');
+    const artistEl = $('#np-artist');
     const albumEl = $<HTMLAnchorElement>('#np-album');
     const artEl = $<HTMLImageElement>('#np-art');
     const artLinkEl = $<HTMLButtonElement>('#np-art-link');
@@ -576,17 +638,14 @@ function renderTrack(state: Extract<NowPlayingState, { kind: 'track' }>) {
       trackEl.href = state.trackUrl;
       trackEl.title = text.viewOnMusicBrainz;
     }
-    if (artistEl) {
-      artistEl.textContent = state.artist;
-      artistEl.href = state.artistUrl;
-    }
+    renderArtistLinks(artistEl, state.artistLinks);
     if (albumEl) {
       albumEl.textContent = state.album;
       albumEl.href = state.albumUrl;
       albumEl.title = state.art ? text.viewAlbum : text.viewOnMusicBrainz;
     }
     if (fsTrackEl) fsTrackEl.textContent = state.title;
-    if (fsArtistEl) fsArtistEl.textContent = state.artist;
+    renderArtistLinks(fsArtistEl, state.artistLinks);
     if (fsAlbumEl) fsAlbumEl.textContent = state.album;
 
     if (artEl) {
@@ -644,7 +703,7 @@ function renderTrack(state: Extract<NowPlayingState, { kind: 'track' }>) {
     }
 
     if (artLinkEl) artLinkEl.title = text.viewAlbum;
-    if (trackChanged) refreshNowPlayingScroll();
+    if (trackChanged || artistLinksChanged) refreshNowPlayingScroll();
   }
 
   currentState = state;
@@ -700,19 +759,30 @@ async function fetchListenBrainzListen(options: { manual?: boolean; retryCount?:
     const album = rawAlbum || text.unknownAlbum;
     const additionalInfo = metadata.additional_info;
     const mbidMapping = metadata.mbid_mapping;
-    const artistMbid = additionalInfo?.artist_mbids?.[0] || mbidMapping?.artist_mbids?.[0];
+    const artistLinks = getArtistLinks(
+      rawArtist,
+      additionalInfo?.artist_names,
+      additionalInfo?.artist_mbids || mbidMapping?.artist_mbids,
+      mbidMapping?.artists,
+      artist
+    );
     const recordingMbid = additionalInfo?.recording_mbid || mbidMapping?.recording_mbid;
     const trackMbid = additionalInfo?.track_mbid;
     const releaseGroupMbid = additionalInfo?.release_group_mbid || mbidMapping?.release_group_mbid;
     const releaseMbid = additionalInfo?.release_mbid || mbidMapping?.release_mbid;
     const artworkCandidates = [
+      additionalInfo?.release_mbid
+        ? `https://coverartarchive.org/release/${encodeURIComponent(additionalInfo.release_mbid)}/front-250`
+        : '',
+      additionalInfo?.cover_art || '',
       mbidMapping?.caa_id && mbidMapping.caa_release_mbid
         ? `https://coverartarchive.org/release/${mbidMapping.caa_release_mbid}/${mbidMapping.caa_id}-250.jpg`
         : '',
-      additionalInfo?.cover_art || '',
+      mbidMapping?.release_mbid
+        ? `https://coverartarchive.org/release/${encodeURIComponent(mbidMapping.release_mbid)}/front-250`
+        : '',
       releaseGroupMbid ? `https://coverartarchive.org/release-group/${releaseGroupMbid}/front-250` : ''
     ].map(validateArtworkUrl).filter((url, index, urls) => Boolean(url) && urls.indexOf(url) === index);
-    const artistUrl = getMusicBrainzEntityUrl('artist', artistMbid, rawArtist);
     const trackUrl = recordingMbid
       ? getMusicBrainzEntityUrl('recording', recordingMbid, '')
       : trackMbid
@@ -728,8 +798,8 @@ async function fetchListenBrainzListen(options: { manual?: boolean; retryCount?:
     const trackKey = [rawArtist, title, rawAlbum].join('\u0000');
     renderTrack({
       kind: 'track', trackKey, isPlaying, playedAt: track.listened_at || 0,
-      title, artist, album, art: artworkCandidates[0] || '', artworkCandidates,
-      artistUrl, trackUrl, albumUrl
+      title, artist, artistLinks, album, art: artworkCandidates[0] || '', artworkCandidates,
+      trackUrl, albumUrl
     });
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') return;
@@ -900,7 +970,7 @@ export function initNowPlaying() {
   const ivArt = $<HTMLImageElement>('#np-iv-art');
   const ivArtLoading = $('#np-iv-art-loading');
   const ivTitle = $('#np-iv-album-title');
-  const ivArtist = $<HTMLAnchorElement>('#np-iv-artist');
+  const ivArtist = $('#np-iv-artist');
   const ivLink = $<HTMLAnchorElement>('#np-iv-link');
   const ivExternal = $<HTMLAnchorElement>('#np-iv-external');
   const appRoot = document.getElementById('app');
@@ -1028,8 +1098,7 @@ export function initNowPlaying() {
       ivTitle.hidden = !state.album;
     }
     if (ivArtist) {
-      ivArtist.textContent = state.artist;
-      ivArtist.href = state.artistUrl;
+      renderArtistLinks(ivArtist, state.artistLinks);
     }
     if (ivLink) ivLink.href = state.albumUrl || state.trackUrl;
     imageViewer.open();
