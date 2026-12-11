@@ -6,7 +6,6 @@
     "siteName": "York Profile",
     "avatarAlt": "York avatar"
   },
-  "skipToContent": "Skip to main content",
   "notFound": {
     "pageTitle": "404 - Page Not Found",
     "message": "There is a problem with your page and the specified page cannot be found. We're just collecting some error info, and we'll redirect you to our home page.",

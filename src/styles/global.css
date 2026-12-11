@@ -79,23 +79,6 @@ a:hover {
   outline-offset: var(--focus-ring-offset);
 }
 
-.skip-link {
-  position: fixed;
-  z-index: var(--z-skip-link);
-  top: var(--space-3);
-  left: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-width-default) solid var(--color-border-default);
-  background: var(--color-surface-raised);
-  color: var(--color-text-primary);
-  transform: translateY(calc(-100% - var(--space-3)));
-  transition: transform var(--motion-transition-standard);
-}
-
-.skip-link:focus-visible {
-  transform: translateY(0);
-}
-
 ::selection {
   background: var(--color-neutral-white);
   color: var(--color-neutral-black);
