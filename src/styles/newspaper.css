@@ -43,7 +43,6 @@
 :where(:root[data-theme="newspaper"]) .primary-name {
   font-size: clamp(2.5rem, 6vw, 4rem);
   text-transform: none;
-  border-bottom: var(--border-width-display) solid var(--color-neutral-black);
   display: inline-block;
   margin-bottom: 0.6rem;
   line-height: var(--line-height-tight);
@@ -177,6 +176,7 @@
 :where(:root[data-theme="newspaper"]) .btn-plain:hover {
   background: var(--color-neutral-black);
   color: var(--color-neutral-white);
+  opacity: 1;
   transform: translate(-1px, -1px);
   box-shadow: var(--shadow-paper-control);
 }
