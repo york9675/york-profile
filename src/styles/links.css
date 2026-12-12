@@ -164,8 +164,8 @@
 
 #discord-back-btn:hover,
 #discord-back-btn:focus-visible {
-  background: var(--color-control-surface-hover-light);
-  color: var(--color-neutral-black);
-  border-color: var(--color-control-surface-hover-light);
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
 }
 }
