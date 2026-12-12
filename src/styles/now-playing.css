@@ -1003,19 +1003,6 @@ html[data-theme="light"] .np-fs-info {
   line-height: 1.25;
 }
 
-.np-fs-artist a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.12em;
-  transition: text-decoration-color var(--motion-transition-standard);
-}
-
-.np-fs-artist a:hover,
-.np-fs-artist a:focus-visible {
-  text-decoration-color: currentColor;
-}
-
 .np-fs-album {
   margin: 0;
   color: inherit;

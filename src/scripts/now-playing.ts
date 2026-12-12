@@ -645,7 +645,7 @@ function renderTrack(state: Extract<NowPlayingState, { kind: 'track' }>) {
       albumEl.title = state.art ? text.viewAlbum : text.viewOnMusicBrainz;
     }
     if (fsTrackEl) fsTrackEl.textContent = state.title;
-    renderArtistLinks(fsArtistEl, state.artistLinks);
+    if (fsArtistEl) fsArtistEl.textContent = state.artist;
     if (fsAlbumEl) fsAlbumEl.textContent = state.album;
 
     if (artEl) {
