@@ -170,7 +170,8 @@
   text-align: justify;
 }
 
-.body-text a {
+.body-text a,
+.settings-app-info a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -179,7 +180,9 @@
 }
 
 .body-text a:hover,
-.body-text a:focus-visible {
+.body-text a:focus-visible,
+.settings-app-info a:hover,
+.settings-app-info a:focus-visible {
   text-decoration-color: var(--color-text-primary);
 }
 

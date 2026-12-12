@@ -9,7 +9,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0;
 }
 
 .links-viewport {
@@ -66,13 +66,15 @@
   align-items: center;
   width: 100%;
   gap: 0.6rem;
-  padding: 0.55rem 0.3rem 0.55rem 0;
+  padding-block: 0.55rem;
+  padding-inline: 0 var(--space-3);
   border: 0;
   border-bottom: var(--border-width-default) solid var(--color-border-subtle);
   background: var(--color-transparent);
   color: inherit;
   font-size: 0.92rem;
   font-family: inherit;
+  line-height: var(--line-height-heading);
   text-align: left;
   letter-spacing: var(--tracking-small);
   cursor: pointer;
@@ -93,7 +95,7 @@
 
 .line-link::after {
   content: '\2197';
-  margin-left: auto;
+  margin-inline-start: auto;
   opacity: 0;
   font-size: var(--text-base);
   color: var(--color-text-muted);
