@@ -140,13 +140,7 @@ function initFooterSpotlight() {
   let pointerX = 0;
   let pointerY = 0;
 
-  footer.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'touch') return;
-    const theme = document.documentElement.dataset.theme;
-    if (theme === 'light' || theme === 'newspaper') return;
-
-    pointerX = event.clientX;
-    pointerY = event.clientY;
+  const scheduleSpotlightPosition = () => {
     if (frame !== null) return;
 
     frame = window.requestAnimationFrame(() => {
@@ -155,6 +149,21 @@ function initFooterSpotlight() {
       spotlight.style.transform = `translate3d(${pointerX - bounds.left}px, ${pointerY - bounds.top}px, 0) translate(-50%, -50%)`;
       footer.classList.add('is-spotlight-active');
     });
+  };
+
+  footer.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+    const theme = document.documentElement.dataset.theme;
+    if (theme === 'light' || theme === 'newspaper') return;
+
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    scheduleSpotlightPosition();
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    if (!footer.classList.contains('is-spotlight-active')) return;
+    scheduleSpotlightPosition();
   }, { passive: true });
 
   footer.addEventListener('pointerleave', clearSpotlight);
