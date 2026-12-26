@@ -26,6 +26,7 @@ export const profileLinks = {
    */
   soundcloud: 'https://soundcloud.com/york0524',
   bandcamp: 'https://524-hz.bandcamp.com/',
+  lastfm: 'https://www.last.fm/user/york0524',
   musicbrainz: 'https://musicbrainz.org/user/York',
   koFi: 'https://ko-fi.com/york0524',
   volanta: 'https://fly.volanta.app/profile/York'

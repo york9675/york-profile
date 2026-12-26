@@ -54,6 +54,16 @@ const discordWarningParts = t.discordWarning.split(/\{(nohello)\}/g);
               <span class="icon" aria-hidden="true"><i class="fas fa-compact-disc"></i></span>
               <span class="text-wrap">
                 <span class="text">MusicBrainz</span>
+                <span class="subtext">{t.musicbrainzSubtext}</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="line-link" href={profileLinks.lastfm} target="_blank" rel="noopener noreferrer">
+              <span class="icon" aria-hidden="true"><i class="fab fa-lastfm"></i></span>
+              <span class="text-wrap">
+                <span class="text">Last.fm</span>
+                <span class="subtext">{t.lastfmSubtext}</span>
               </span>
             </a>
           </li>
