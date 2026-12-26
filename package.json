@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.12.2",
   "private": true,
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.31.0",
   "productName": "York Profile",
   "description": "York's personal profile website.",
   "homepage": "https://github.com/york9675/york-profile",
@@ -26,20 +26,20 @@
     "lint:fix": "eslint . --fix"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/sitemap": "^3.7.8",
     "@iconify-json/logos": "^1.2.21",
-    "astro": "7.5.0",
+    "astro": "7.5.3",
     "preact": "^11.3.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.75.0",
-    "@typescript-eslint/parser": "^8.75.0",
-    "eslint": "^10.16.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.77.0"
   }
 }
